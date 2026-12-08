@@ -46,13 +46,14 @@
 <section id="calc"><div class="container">
 <span class="kicker">Allocation Calculator</span>
 <h2>资金分配 <span class="accent">试算</span></h2>
-<p class="lead">输入你预计投入的总资金（美元）。分配原则：回测收益相对回撤较好的策略占比较高。某策略分到的资金不到它的标准账户最低资金时，改用<strong>美分账户</strong>运行：例如黄金双卫按 10 万美元设计，可以用 10 万美分（实际 $1,000）运行同一套设定，盈亏也按 1/100 计算。</p>
+<p class="lead">勾选想配置的策略，再输入预计投入的总资金（美元）。分配原则：回测收益相对回撤较好的策略占比较高。某策略分到的资金不到它的标准账户最低资金时，改用<strong>美分账户</strong>运行：例如黄金双卫按 10 万美元设计，可以用 10 万美分（实际 $1,000）运行同一套设定，盈亏也按 1/100 计算。</p>
 <div class="calc">
 <div class="calc-in">
 <label for="amt">预计投入金额（USD）</label>
 <div class="calc-row"><span class="cur">$</span><input id="amt" type="number" inputmode="numeric" min="0" step="1000" value="50000"></div>
 <div class="calc-quick"><button data-v="5000">5 千</button><button data-v="10000">1 万</button><button data-v="30000">3 万</button><button data-v="100000">10 万</button><button data-v="300000">30 万</button></div>
-<div class="calc-w"><div class="cw-t">建议比例</div><div>黄金组合 35% ・ 黄金双翼 35% ・ 黄金双卫 15% ・ Golden Falcon 15%</div><div class="cw-m">标准账户最低资金：黄金双卫 $100,000、Golden Falcon $30,000、黄金组合与黄金双翼各 $10,000。不足时改用美分账户，最低为上述金额的 1/100。</div></div>
+<div class="calc-pick"><div class="cw-t">选择要配置的策略</div><label><input type="checkbox" value="combo" checked><span>黄金组合</span><em>35%</em></label><label><input type="checkbox" value="wings" checked><span>黄金双翼</span><em>35%</em></label><label><input type="checkbox" value="sw" checked><span>黄金双卫</span><em>15%</em></label><label><input type="checkbox" value="falcon" checked><span>Golden Falcon</span><em>15%</em></label><div class="cw-m">至少勾选 1 套。</div></div>
+<div class="calc-w"><div class="cw-t">建议比例</div><div>黄金组合 35% ・ 黄金双翼 35% ・ 黄金双卫 15% ・ Golden Falcon 15%（只勾选部分策略时，按上述比例在已选策略间重新分配）</div><div class="cw-m">标准账户最低资金：黄金双卫 $100,000、Golden Falcon $30,000、黄金组合与黄金双翼各 $10,000。不足时改用美分账户，最低为上述金额的 1/100。</div></div>
 </div>
 <div class="calc-out">
 <div id="calc-msg" class="calc-msg" hidden></div>
@@ -221,8 +222,9 @@ function comboTier(bal){ // bal：帳戶餘額（美元或美分）
 var f=function(n){var s=Math.round(Math.abs(n)).toLocaleString('en-US');return (n<0?'−$':'$')+s;};
 var sg=function(n){return (n>0?'+':'')+f(n);};
 var wan=function(n){var v=n/10000;return (v>=100?Math.round(v):Math.round(v*10)/10).toLocaleString('en-US')+' 万';};
+function picked(){return S.filter(function(x){var i=document.querySelector('.calc-pick input[value="'+x.k+'"]');return !i||i.checked;});}
 function alloc(amt){
-  var act=S.slice();
+  var act=picked();
   while(act.length){
     var tw=act.reduce(function(s,x){return s+x.w;},0);
     var low=act.filter(function(x){return amt*x.w/tw<x.min/100;}); // 連美分帳戶都不夠
@@ -240,6 +242,7 @@ function render(){
   var a=Math.max(0,Math.floor(+amt.value||0));
   var rows=a>=MIN_TOTAL?alloc(a):[];
   tb.innerHTML='';tf.innerHTML='';sum.innerHTML='';
+  if(!picked().length){msg.hidden=false;msg.textContent='请至少勾选 1 套策略。';tbl.hidden=true;return;}
   if(!rows.length){msg.hidden=false;msg.textContent='建议最低投入 $1,000（使用美分账户）。';tbl.hidden=true;return;}
   msg.hidden=true;tbl.hidden=false;
   var tm=0,tw=0,tdd=0,cent=false;
@@ -271,6 +274,7 @@ function render(){
     (cent?'<div class="cs-note">美分账户：1 美元＝100 美分，盈亏同样按 1/100 换算成美元，上表金额都已换算成美元。</div>':'');
 }
 amt.addEventListener('input',render);
+document.querySelectorAll('.calc-pick input').forEach(function(i){i.addEventListener('change',render);});
 document.querySelectorAll('.calc-quick button').forEach(function(b){b.addEventListener('click',function(){amt.value=b.dataset.v;render();});});
 render();
 })();
