@@ -254,3 +254,11 @@ section.dark,section.alt{background:transparent;}
   .figs .fv{font-size:26px;}
   .mgrid{grid-template-columns:repeat(3,minmax(0,1fr));}
 }
+
+/* 聯絡區：Telegram＋微信兩欄（2026-12-12） */
+.contact2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
+.contact2 .ch{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;}
+.contact2 h3{font-size:20px;margin:0 0 8px;}
+.contact2 .tg-links{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:16px;}
+.contact2 .qr{display:block;width:180px;height:auto;margin-top:12px;border:1px solid var(--line);}
+@media (max-width:720px){.contact2{grid-template-columns:1fr;}.contact2 .ch{padding:24px 20px;}}
