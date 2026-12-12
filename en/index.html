@@ -95,14 +95,14 @@
 <section id="calc"><div class="container">
 <span class="sec-no">02 Calculator</span>
 <h2>Allocation calculator</h2>
-<p class="lead">Pick the strategies you want, then enter the total capital you plan to invest (USD); it is split roughly by the weights shown, with standard USD accounts preferred. If a strategy's share is below its minimum, it is topped up to the minimum as long as its share stays within 2x its original weight; otherwise it is left out. Cent accounts are used only when the total is under $10,000, with profit and loss at 1/100.</p>
+<p class="lead">Pick the strategies you want, then enter the total capital you plan to invest (USD); it is split by the weights shown, with standard USD accounts preferred. If a strategy's share is below its suggested capital, lots are scaled down in proportion (e.g. Gold Combo at $9,000 → 0.09 lots), so return and drawdown % stay the same. A cent account is used only when lots would fall below 0.01, with profit and loss at 1/100.</p>
 <div class="calc">
 <div class="calc-in">
 <label for="amt">Planned capital (USD)</label>
 <div class="calc-row"><span class="cur">$</span><input id="amt" type="number" inputmode="numeric" min="0" step="1000" value="50000"></div>
 <div class="calc-quick"><button data-v="5000">5K</button><button data-v="10000">10K</button><button data-v="30000">30K</button><button data-v="100000">100K</button><button data-v="300000">300K</button></div>
 <div class="calc-pick"><div class="cw-t">Pick strategies to allocate</div><label><input type="checkbox" value="combo" checked><span>Gold Combo</span><em>35%</em></label><label><input type="checkbox" value="wings" checked><span>Shuang Yi</span><em>35%</em></label><label><input type="checkbox" value="sw" checked><span>Shuang Wei</span><em>15%</em></label><label><input type="checkbox" value="falcon" checked><span>Golden Falcon</span><em>15%</em></label><div class="cw-m">Pick at least one. If you pick only some, these weights are re-split among them.</div></div>
-<div class="calc-w"><div class="cw-m">Standard-account minimums: Shuang Wei $100,000; Golden Falcon, Gold Combo and Shuang Yi $10,000 each. Cent accounts are used only when the total is under $10,000; their minimum is 1/100 of the amounts above.</div></div>
+<div class="calc-w"><div class="cw-m">Suggested capital: Shuang Wei $100,000; Golden Falcon, Gold Combo and Shuang Yi $10,000 each. Lowest amount for a USD account with scaled-down lots: Gold Combo and Shuang Yi $9,000, Shuang Wei $30,000, Golden Falcon $900; below that, a cent account is used.</div></div>
 </div>
 <div class="calc-out">
 <div id="calc-msg" class="calc-msg" hidden></div>
@@ -150,10 +150,10 @@
 (function(){
 /*live:calc*/
 var S=[
- {k:'combo',name:'Gold Combo',w:35,min:10000,lb:10000,base:10000,m:2959.46,t:8944.50,dd:5133.92},
- {k:'wings',name:'Shuang Yi',w:35,min:10000,lb:10000,base:10000,m:1671.69,t:1647.53,dd:862.90},
- {k:'sw',name:'Shuang Wei',w:15,min:100000,lb:100000,base:200000,m:7669.78,t:23180.69,dd:13858.55},
- {k:'falcon',name:'Golden Falcon',w:15,min:10000,lb:10000,base:10000,m:3984.78,t:12043.35,dd:4028.05}
+ {k:'combo',name:'Gold Combo',w:35,min:10000,lb:10000,um:9000,base:10000,m:2959.46,t:8944.50,dd:5133.92},
+ {k:'wings',name:'Shuang Yi',w:35,min:10000,lb:10000,um:9000,base:10000,m:1671.69,t:1647.53,dd:862.90},
+ {k:'sw',name:'Shuang Wei',w:15,min:100000,lb:100000,um:30000,base:200000,m:7669.78,t:23180.69,dd:13858.55},
+ {k:'falcon',name:'Golden Falcon',w:15,min:10000,lb:10000,um:900,base:10000,m:3984.78,t:12043.35,dd:4028.05}
 ];
 var COMBO={lot:0.1,m:2959.46,dd:5133.92};
 /*/live:calc*/
@@ -166,27 +166,18 @@ var f=function(n){var s=Math.round(Math.abs(n)).toLocaleString('en-US');return (
 var sg=function(n){return (n>0?'+':'')+f(n);};
 var cents=function(n){return Math.round(n).toLocaleString('en-US');};
 function picked(){return S.filter(function(x){var i=document.querySelector('.calc-pick input[value="'+x.k+'"]');return !i||i.checked;});}
-function fit(act,amt,fl,tol){
-  act=act.slice();
+function alloc(amt){
+  var act=picked();
   while(act.length){
-    var TW=act.reduce(function(s,x){return s+x.w;},0);
-    if(act.reduce(function(s,x){return s+fl(x);},0)>amt||act.some(function(x){return fl(x)>tol*amt*x.w/TW;})){
-      var d=act.slice().sort(function(a,b){return (fl(b)/b.w-fl(a)/a.w)||(S.indexOf(b)-S.indexOf(a));})[0];
-      act.splice(act.indexOf(d),1);continue;
-    }
-    var out={},free=act.slice(),rem=amt,moved=true;
-    while(moved){moved=false;var tw=free.reduce(function(s,x){return s+x.w;},0);
-      for(var i=0;i<free.length;i++){var x=free[i];if(rem*x.w/tw<fl(x)){out[x.k]=fl(x);rem-=fl(x);free.splice(i,1);moved=true;break;}}}
-    var tw2=free.reduce(function(s,x){return s+x.w;},0);
-    free.forEach(function(x){out[x.k]=rem*x.w/tw2;});
-    return act.map(function(x){return {s:x,a:out[x.k]};});
+    var tw=act.reduce(function(s,x){return s+x.w;},0);
+    var low=act.filter(function(x){return amt*x.w/tw<x.um/100;});
+    if(!low.length) return act.map(function(x){return {s:x,a:amt*x.w/tw};});
+    low.sort(function(a,b){return (b.um/b.w-a.um/a.w)||(S.indexOf(b)-S.indexOf(a));});
+    act.splice(act.indexOf(low[0]),1);
   }
   return [];
 }
-function alloc(amt){
-  var r=fit(picked(),amt,function(x){return x.min;},2);
-  return r.length?r:fit(picked(),amt,function(x){return x.min/100;},Infinity);
-}var amt=document.getElementById('amt'),tb=document.querySelector('#calc-table tbody'),
+var amt=document.getElementById('amt'),tb=document.querySelector('#calc-table tbody'),
     tf=document.querySelector('#calc-table tfoot'),msg=document.getElementById('calc-msg'),
     sum=document.getElementById('calc-sum'),tbl=document.getElementById('calc-table');
 var MIN_TOTAL=1000;
@@ -200,7 +191,7 @@ function render(){
   msg.hidden=true;tbl.hidden=false;
   var tm=0,tw=0,tt=0,t3=0,tdd=0,cent=false;
   rows.forEach(function(r){
-    var s=r.s,std=r.a>=s.min,bal=std?r.a:r.a*100,unit=std?1:0.01,acc,set,m,w,dd;
+    var s=r.s,std=r.a>=s.um,bal=std?r.a:r.a*100,unit=std?1:0.01,acc,set,m,w,dd;
     if(!std)cent=true;
     acc=std?'Standard account':'Cent account, '+cents(bal)+' cents';
     if(s.combo){

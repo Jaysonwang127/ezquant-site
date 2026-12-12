@@ -95,14 +95,14 @@
 <section id="calc"><div class="container">
 <span class="sec-no">二、试算</span>
 <h2>资金分配试算</h2>
-<p class="lead">勾选想配置的策略，再输入预计投入的总资金（美元），原则上按上述比例分配，并优先使用美元标准账户：某策略分到的资金不到它的最低资金时，在比例不偏离太多（不超过原比例 2 倍）的前提下补足到最低资金；补不足的策略先不配置。总资金不到 $10,000 时才改用美分账户，盈亏按 1/100 计算。</p>
+<p class="lead">勾选想配置的策略，再输入预计投入的总资金（美元），按上述比例分配，优先使用美元标准账户：分到的资金低于建议资金时，手数按资金等比例缩小（例：黄金组合 $9,000 → 0.09 手），报酬与回撤 % 不变。只有手数缩到不足 0.01 手时才改用美分账户，盈亏按 1/100 计算。</p>
 <div class="calc">
 <div class="calc-in">
 <label for="amt">计划投入资金（USD）</label>
 <div class="calc-row"><span class="cur">$</span><input id="amt" type="number" inputmode="numeric" min="0" step="1000" value="50000"></div>
 <div class="calc-quick"><button data-v="5000">5 千</button><button data-v="10000">1 万</button><button data-v="30000">3 万</button><button data-v="100000">10 万</button><button data-v="300000">30 万</button></div>
 <div class="calc-pick"><div class="cw-t">选择要配置的策略</div><label><input type="checkbox" value="combo" checked><span>黄金组合</span><em>35%</em></label><label><input type="checkbox" value="wings" checked><span>黄金双翼</span><em>35%</em></label><label><input type="checkbox" value="sw" checked><span>黄金双卫</span><em>15%</em></label><label><input type="checkbox" value="falcon" checked><span>Golden Falcon</span><em>15%</em></label><div class="cw-m">至少勾选 1 套。只勾选部分策略时，按上述比例在已选策略间重新分配。</div></div>
-<div class="calc-w"><div class="cw-m">标准账户最低资金：黄金双卫 $100,000；Golden Falcon、黄金组合与黄金双翼各 $10,000。总资金不到 $10,000 时改用美分账户，最低为上述金额的 1/100。</div></div>
+<div class="calc-w"><div class="cw-m">建议资金：黄金双卫 $100,000；Golden Falcon、黄金组合与黄金双翼各 $10,000。美元账户手数按比例缩小的下限：黄金组合、黄金双翼 $9,000，黄金双卫 $30,000，Golden Falcon $900；低于下限改用美分账户。</div></div>
 </div>
 <div class="calc-out">
 <div id="calc-msg" class="calc-msg" hidden></div>
@@ -150,10 +150,10 @@
 (function(){
 /*live:calc*/
 var S=[
- {k:'combo',name:'黄金组合',w:35,min:10000,lb:10000,base:10000,m:2959.46,t:8944.50,dd:5133.92},
- {k:'wings',name:'黄金双翼',w:35,min:10000,lb:10000,base:10000,m:1671.69,t:1647.53,dd:862.90},
- {k:'sw',name:'黄金双卫',w:15,min:100000,lb:100000,base:200000,m:7669.78,t:23180.69,dd:13858.55},
- {k:'falcon',name:'Golden Falcon',w:15,min:10000,lb:10000,base:10000,m:3984.78,t:12043.35,dd:4028.05}
+ {k:'combo',name:'黄金组合',w:35,min:10000,lb:10000,um:9000,base:10000,m:2959.46,t:8944.50,dd:5133.92},
+ {k:'wings',name:'黄金双翼',w:35,min:10000,lb:10000,um:9000,base:10000,m:1671.69,t:1647.53,dd:862.90},
+ {k:'sw',name:'黄金双卫',w:15,min:100000,lb:100000,um:30000,base:200000,m:7669.78,t:23180.69,dd:13858.55},
+ {k:'falcon',name:'Golden Falcon',w:15,min:10000,lb:10000,um:900,base:10000,m:3984.78,t:12043.35,dd:4028.05}
 ];
 var COMBO={lot:0.1,m:2959.46,dd:5133.92};
 /*/live:calc*/
@@ -166,27 +166,18 @@ var f=function(n){var s=Math.round(Math.abs(n)).toLocaleString('en-US');return (
 var sg=function(n){return (n>0?'+':'')+f(n);};
 var wan=function(n){var v=n/10000;return (v>=100?Math.round(v):Math.round(v*10)/10).toLocaleString('en-US')+' 万';};
 function picked(){return S.filter(function(x){var i=document.querySelector('.calc-pick input[value="'+x.k+'"]');return !i||i.checked;});}
-function fit(act,amt,fl,tol){
-  act=act.slice();
+function alloc(amt){
+  var act=picked();
   while(act.length){
-    var TW=act.reduce(function(s,x){return s+x.w;},0);
-    if(act.reduce(function(s,x){return s+fl(x);},0)>amt||act.some(function(x){return fl(x)>tol*amt*x.w/TW;})){
-      var d=act.slice().sort(function(a,b){return (fl(b)/b.w-fl(a)/a.w)||(S.indexOf(b)-S.indexOf(a));})[0];
-      act.splice(act.indexOf(d),1);continue;
-    }
-    var out={},free=act.slice(),rem=amt,moved=true;
-    while(moved){moved=false;var tw=free.reduce(function(s,x){return s+x.w;},0);
-      for(var i=0;i<free.length;i++){var x=free[i];if(rem*x.w/tw<fl(x)){out[x.k]=fl(x);rem-=fl(x);free.splice(i,1);moved=true;break;}}}
-    var tw2=free.reduce(function(s,x){return s+x.w;},0);
-    free.forEach(function(x){out[x.k]=rem*x.w/tw2;});
-    return act.map(function(x){return {s:x,a:out[x.k]};});
+    var tw=act.reduce(function(s,x){return s+x.w;},0);
+    var low=act.filter(function(x){return amt*x.w/tw<x.um/100;});
+    if(!low.length) return act.map(function(x){return {s:x,a:amt*x.w/tw};});
+    low.sort(function(a,b){return (b.um/b.w-a.um/a.w)||(S.indexOf(b)-S.indexOf(a));});
+    act.splice(act.indexOf(low[0]),1);
   }
   return [];
 }
-function alloc(amt){
-  var r=fit(picked(),amt,function(x){return x.min;},2);
-  return r.length?r:fit(picked(),amt,function(x){return x.min/100;},Infinity);
-}var amt=document.getElementById('amt'),tb=document.querySelector('#calc-table tbody'),
+var amt=document.getElementById('amt'),tb=document.querySelector('#calc-table tbody'),
     tf=document.querySelector('#calc-table tfoot'),msg=document.getElementById('calc-msg'),
     sum=document.getElementById('calc-sum'),tbl=document.getElementById('calc-table');
 var MIN_TOTAL=1000;
@@ -200,7 +191,7 @@ function render(){
   msg.hidden=true;tbl.hidden=false;
   var tm=0,tt=0,t3=0,tdd=0,cent=false;
   rows.forEach(function(r){
-    var s=r.s,std=r.a>=s.min,bal=std?r.a:r.a*100,unit=std?1:0.01,acc,set,m,dd;
+    var s=r.s,std=r.a>=s.um,bal=std?r.a:r.a*100,unit=std?1:0.01,acc,set,m,dd;
     if(!std)cent=true;
     acc=std?'标准账户':'美分账户 '+wan(bal)+'美分';
     if(s.combo){
