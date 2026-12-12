@@ -95,14 +95,14 @@
 <section id="calc"><div class="container">
 <span class="sec-no">二、试算</span>
 <h2>资金分配试算</h2>
-<p class="lead">勾选想配置的策略，再输入预计投入的总资金（美元）。回测收益相对回撤较好的策略占比较高。某策略分到的资金不到它的标准账户最低资金时，改用美分账户运行：例如黄金双卫按 20 万美元设计，可以用 20 万美分（实际约 $2,000）运行同一套设定，盈亏也按 1/100 计算。</p>
+<p class="lead">勾选想配置的策略，再输入预计投入的总资金（美元），按上述比例分配。某策略分到的资金不到它的标准账户最低资金时，改用美分账户运行：例如黄金双卫标准账户最低 $100,000，资金不足时可以用 10 万美分（实际 $1,000）运行，盈亏也按 1/100 计算。</p>
 <div class="calc">
 <div class="calc-in">
 <label for="amt">计划投入资金（USD）</label>
 <div class="calc-row"><span class="cur">$</span><input id="amt" type="number" inputmode="numeric" min="0" step="1000" value="50000"></div>
 <div class="calc-quick"><button data-v="5000">5 千</button><button data-v="10000">1 万</button><button data-v="30000">3 万</button><button data-v="100000">10 万</button><button data-v="300000">30 万</button></div>
 <div class="calc-pick"><div class="cw-t">选择要配置的策略</div><label><input type="checkbox" value="combo" checked><span>黄金组合</span><em>35%</em></label><label><input type="checkbox" value="wings" checked><span>黄金双翼</span><em>35%</em></label><label><input type="checkbox" value="sw" checked><span>黄金双卫</span><em>15%</em></label><label><input type="checkbox" value="falcon" checked><span>Golden Falcon</span><em>15%</em></label><div class="cw-m">至少勾选 1 套。只勾选部分策略时，按上述比例在已选策略间重新分配。</div></div>
-<div class="calc-w"><div class="cw-m">标准账户最低资金：黄金双卫 $200,000、Golden Falcon、黄金组合与黄金双翼各 $10,000。不足时改用美分账户，最低为上述金额的 1/100。</div></div>
+<div class="calc-w"><div class="cw-m">标准账户最低资金：黄金双卫 $100,000；Golden Falcon、黄金组合与黄金双翼各 $10,000。不足时改用美分账户，最低为上述金额的 1/100。</div></div>
 </div>
 <div class="calc-out">
 <div id="calc-msg" class="calc-msg" hidden></div>
@@ -112,7 +112,9 @@
 <tfoot></tfoot>
 </table></div>
 <div class="calc-sum" id="calc-sum"></div>
-<p class="calc-note">以下全部是回测换算，不是实盘数字。参考收益＝各策略回测的平均月盈亏，按分配资金等比例换算（黄金组合按版本手数换算）：黄金组合取 2024–2026 三年（每年从起始资金重新开始），其余三套取 2026 年 1 月至 11～12 月。年收益＝月收益 ×12，不计复利。「最大回撤参考」＝同期回测中含浮亏的最大净值回撤，按资金比例换算，各策略的回撤不一定同时发生。美分账户的品种规格依券商而定，使用前请先确认。实际结果会因行情、券商报价、点差与入场时点而不同。</p>
+<!--live:calcnote-->
+<p class="calc-note">以下按实盘观摩账号近三个月（2026-09-11 至 2026-12-11，每日自动更新）换算，不是对未来的承诺。参考月收益＝期间平均每月已平仓损益，按分配资金等比例换算（黄金组合按版本手数换算，黄金双卫以 20 万参数为 1 倍）；黄金双翼上线未满三个月，取 2026-11-12 起；年收益＝月收益 ×12，不计复利。「最大回撤参考」＝同期含浮亏的最大净值回落，按资金比例换算，各策略的回撤不一定同时发生。近三个月的表现可能比更长期间好或差。美分账户的品种规格依券商而定，使用前请先确认。过去表现不代表未来结果。</p>
+<!--/live:calcnote-->
 </div>
 </div>
 </div></section>
@@ -146,13 +148,15 @@
 </div></footer>
 <script>
 (function(){
+/*live:calc*/
 var S=[
  {k:'combo',name:'黄金组合',w:35,min:10000,combo:true},
- {k:'wings',name:'黄金双翼',w:35,min:10000,base:10000,net:16898.43,mo:11.105,dd:2584.30},
- {k:'sw',name:'黄金双卫',w:15,min:200000,base:100000,net:13559.18,mo:11.105,dd:27847.46},
- {k:'falcon',name:'Golden Falcon',w:15,min:10000,base:30000,net:14460.45,mo:10.875,dd:8610.20}
+ {k:'wings',name:'黄金双翼',w:35,min:10000,base:10000,m:1671.69,dd:862.90},
+ {k:'sw',name:'黄金双卫',w:15,min:100000,base:200000,m:7669.78,dd:13858.55},
+ {k:'falcon',name:'Golden Falcon',w:15,min:10000,base:10000,m:3984.78,dd:4028.05}
 ];
-var COMBO={lot:0.1,net:93811.25,mo:35.12,dd:7681.84,worst:10763.38};
+var COMBO={lot:0.1,m:2959.46,dd:5133.92};
+/*/live:calc*/
 function comboTier(bal){
   if(bal>=100000){var lot=Math.floor(0.3*bal/100000*100)/100;return {n:'10万版',lot:lot,x:bal/100000};}
   if(bal>=30000) return {n:'3万版',lot:0.2};
@@ -193,11 +197,11 @@ function render(){
     if(s.combo){
       var t=comboTier(bal),k=t.lot/COMBO.lot*unit;
       set=t.n+' '+t.lot+' 手'+(t.x&&t.x>1.005?'（×'+t.x.toFixed(2)+'）':'');
-      m=COMBO.net/COMBO.mo*k;dd=COMBO.dd*k;
+      m=COMBO.m*k;dd=COMBO.dd*k;
     }else{
       var x=bal/s.base;
       set='手数 ×'+x.toFixed(2)+'（以 '+(s.base/10000)+' 万设定为 1 倍）';
-      m=s.net/s.mo/s.base*r.a;dd=s.dd/s.base*r.a;
+      m=s.m/s.base*r.a;dd=s.dd/s.base*r.a;
     }
     var pct=(r.a/a*100).toFixed(0)+'%';
     var tr=document.createElement('tr');
@@ -208,9 +212,9 @@ function render(){
     tm+=m;tdd+=dd;
   });
   tf.innerHTML='<tr><td>合计</td><td class="num">'+f(a)+'</td><td></td><td class="num">'+sg(tm)+'</td><td class="num">'+sg(tm*12)+'</td><td class="num neg">−'+f(tdd)+'</td></tr>';
-  sum.innerHTML='<div class="cs"><span class="cl">参考月收益（回测）</span><span class="cv">'+sg(tm)+'</span><span class="cp">约 '+(tm/a*100).toFixed(1)+'% / 月</span></div>'+
-    '<div class="cs"><span class="cl">参考年收益（回测，不计复利）</span><span class="cv">'+sg(tm*12)+'</span></div>'+
-    '<div class="cs"><span class="cl">按回测最大回撤换算，最坏情况可能浮亏</span><span class="cv neg">−'+f(tdd)+'</span><span class="cp">约 '+(tdd/a*100).toFixed(0)+'% ・ 各策略回撤未必同时发生</span></div>'+
+  sum.innerHTML='<div class="cs"><span class="cl">参考月收益（近三个月实盘）</span><span class="cv">'+sg(tm)+'</span><span class="cp">约 '+(tm/a*100).toFixed(1)+'% / 月</span></div>'+
+    '<div class="cs"><span class="cl">参考年收益（近三个月实盘 ×12，不计复利）</span><span class="cv">'+sg(tm*12)+'</span></div>'+
+    '<div class="cs"><span class="cl">按近三个月最大回撤换算，最坏情况可能浮亏</span><span class="cv neg">−'+f(tdd)+'</span><span class="cp">约 '+(tdd/a*100).toFixed(0)+'% ・ 各策略回撤未必同时发生</span></div>'+
     (cent?'<div class="cs-note">美分账户：1 美元＝100 美分，盈亏同样按 1/100 换算成美元，上表金额都已换算成美元。</div>':'');
 }
 amt.addEventListener('input',render);

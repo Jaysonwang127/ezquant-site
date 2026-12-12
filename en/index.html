@@ -95,14 +95,14 @@
 <section id="calc"><div class="container">
 <span class="sec-no">02 Calculator</span>
 <h2>Allocation calculator</h2>
-<p class="lead">Pick the strategies you want, then enter the total capital you plan to invest (USD). Strategies with better backtest return relative to drawdown get a larger share. When a strategy's share is below its standard-account minimum, it runs on a cent account instead: Shuang Wei, for example, is designed for $200,000 and can run the same settings on a 200,000-cent account (about $2,000), with profit and loss at 1/100.</p>
+<p class="lead">Pick the strategies you want, then enter the total capital you plan to invest (USD); it is split by the weights shown. When a strategy's share is below its standard-account minimum, it runs on a cent account instead: Shuang Wei, for example, needs $100,000 on a standard account and can run on a 100,000-cent account (actually $1,000), with profit and loss at 1/100.</p>
 <div class="calc">
 <div class="calc-in">
 <label for="amt">Planned capital (USD)</label>
 <div class="calc-row"><span class="cur">$</span><input id="amt" type="number" inputmode="numeric" min="0" step="1000" value="50000"></div>
 <div class="calc-quick"><button data-v="5000">5K</button><button data-v="10000">10K</button><button data-v="30000">30K</button><button data-v="100000">100K</button><button data-v="300000">300K</button></div>
 <div class="calc-pick"><div class="cw-t">Pick strategies to allocate</div><label><input type="checkbox" value="combo" checked><span>Gold Combo</span><em>35%</em></label><label><input type="checkbox" value="wings" checked><span>Shuang Yi</span><em>35%</em></label><label><input type="checkbox" value="sw" checked><span>Shuang Wei</span><em>15%</em></label><label><input type="checkbox" value="falcon" checked><span>Golden Falcon</span><em>15%</em></label><div class="cw-m">Pick at least one. If you pick only some, these weights are re-split among them.</div></div>
-<div class="calc-w"><div class="cw-m">Standard-account minimums: Shuang Wei $200,000; Golden Falcon, Gold Combo and Shuang Yi $10,000 each. Below that, a cent account is used; its minimum is 1/100 of the amounts above.</div></div>
+<div class="calc-w"><div class="cw-m">Standard-account minimums: Shuang Wei $100,000; Golden Falcon, Gold Combo and Shuang Yi $10,000 each. Below that, a cent account is used; its minimum is 1/100 of the amounts above.</div></div>
 </div>
 <div class="calc-out">
 <div id="calc-msg" class="calc-msg" hidden></div>
@@ -112,7 +112,9 @@
 <tfoot></tfoot>
 </table></div>
 <div class="calc-sum" id="calc-sum"></div>
-<p class="calc-note">Everything here is converted from backtests, not live results. Reference profit = each strategy's average monthly backtest P&amp;L, scaled to the allocated capital (Gold Combo scaled by version lot size). Gold Combo uses 2024–2026, three years (each year restarted from the starting capital); the other three use 2026, January to November/December. Yearly = monthly × 12, no compounding. "Ref. max drawdown" = the max equity drawdown (including floating loss) in the same backtest, scaled to capital; drawdowns of different strategies don't necessarily happen at the same time. Cent-account symbol specifications vary by broker — check before you start. Real results will differ with market conditions, broker quotes, spreads and entry timing.</p>
+<!--live:calcnote-->
+<p class="calc-note">Figures are converted from the live observation accounts over the last three months (2026-09-11 to 2026-12-11, updated daily); they are not a promise. Reference profit = average monthly closed P&amp;L in that period, scaled to the allocated capital (Gold Combo by version lot size; Shuang Wei relative to its 200K parameter set). Shuang Yi has been live for less than three months, so it uses data since 2026-11-12. Yearly = monthly × 12, no compounding. "Ref. max drawdown" = the largest equity decline (floating losses included) in the same period, scaled to capital; drawdowns of different strategies don't necessarily happen at the same time. Three months can look better or worse than a longer period. Cent-account symbol specifications vary by broker — check before you start. Past performance does not indicate future results.</p>
+<!--/live:calcnote-->
 </div>
 </div>
 </div></section>
@@ -146,13 +148,15 @@
 </div></footer>
 <script>
 (function(){
+/*live:calc*/
 var S=[
  {k:'combo',name:'Gold Combo',w:35,min:10000,combo:true},
- {k:'wings',name:'Shuang Yi',w:35,min:10000,base:10000,net:16898.43,mo:11.105,dd:2584.30},
- {k:'sw',name:'Shuang Wei',w:15,min:200000,base:100000,net:13559.18,mo:11.105,dd:27847.46},
- {k:'falcon',name:'Golden Falcon',w:15,min:10000,base:30000,net:14460.45,mo:10.875,dd:8610.20}
+ {k:'wings',name:'Shuang Yi',w:35,min:10000,base:10000,m:1671.69,dd:862.90},
+ {k:'sw',name:'Shuang Wei',w:15,min:100000,base:200000,m:7669.78,dd:13858.55},
+ {k:'falcon',name:'Golden Falcon',w:15,min:10000,base:10000,m:3984.78,dd:4028.05}
 ];
-var COMBO={lot:0.1,net:93811.25,mo:35.12,dd:7681.84,worst:10763.38};
+var COMBO={lot:0.1,m:2959.46,dd:5133.92};
+/*/live:calc*/
 function comboTier(bal){
   if(bal>=100000){var lot=Math.floor(0.3*bal/100000*100)/100;return {n:'100K version',lot:lot,x:bal/100000};}
   if(bal>=30000) return {n:'30K version',lot:0.2};
@@ -193,11 +197,11 @@ function render(){
     if(s.combo){
       var t=comboTier(bal),k=t.lot/COMBO.lot*unit;
       set=t.n+', '+t.lot+' lot'+(t.x&&t.x>1.005?' (×'+t.x.toFixed(2)+')':'');
-      m=COMBO.net/COMBO.mo*k;dd=COMBO.dd*k;
+      m=COMBO.m*k;dd=COMBO.dd*k;
     }else{
       var x=bal/s.base;
       set='Lots ×'+x.toFixed(2)+' (vs. the $'+(s.base/1000)+'K setting)';
-      m=s.net/s.mo/s.base*r.a;dd=s.dd/s.base*r.a;
+      m=s.m/s.base*r.a;dd=s.dd/s.base*r.a;
     }
     var pct=(r.a/a*100).toFixed(0)+'%';
     var tr=document.createElement('tr');
@@ -208,9 +212,9 @@ function render(){
     tm+=m;tdd+=dd;
   });
   tf.innerHTML='<tr><td>Total</td><td class="num">'+f(a)+'</td><td></td><td class="num">'+sg(tm)+'</td><td class="num">'+sg(tm*12)+'</td><td class="num neg">−'+f(tdd)+'</td></tr>';
-  sum.innerHTML='<div class="cs"><span class="cl">Ref. monthly profit (backtest)</span><span class="cv pos">'+sg(tm)+'</span><span class="cp">≈ '+(tm/a*100).toFixed(1)+'% / month</span></div>'+
-    '<div class="cs"><span class="cl">Ref. yearly profit (backtest, no compounding)</span><span class="cv pos">'+sg(tm*12)+'</span></div>'+
-    '<div class="cs"><span class="cl">Worst case at backtest max drawdown, floating loss could reach</span><span class="cv neg">−'+f(tdd)+'</span><span class="cp">≈ '+(tdd/a*100).toFixed(0)+'% ・ drawdowns may not coincide</span></div>'+
+  sum.innerHTML='<div class="cs"><span class="cl">Ref. monthly profit (last 3 months live)</span><span class="cv pos">'+sg(tm)+'</span><span class="cp">≈ '+(tm/a*100).toFixed(1)+'% / month</span></div>'+
+    '<div class="cs"><span class="cl">Ref. yearly profit (last 3 months live ×12, no compounding)</span><span class="cv pos">'+sg(tm*12)+'</span></div>'+
+    '<div class="cs"><span class="cl">Worst case at the last 3 months' max drawdown, floating loss could reach</span><span class="cv neg">−'+f(tdd)+'</span><span class="cp">≈ '+(tdd/a*100).toFixed(0)+'% ・ drawdowns may not coincide</span></div>'+
     (cent?'<div class="cs-note">Cent account: $1 = 100 cents; P&amp;L converts back at 1/100 as well. All amounts above are in USD.</div>':'');
 }
 amt.addEventListener('input',render);
