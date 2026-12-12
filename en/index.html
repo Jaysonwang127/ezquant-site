@@ -62,7 +62,7 @@
 <p class="sub">Layered entries by price step within set hours, whole-basket exits, an M15 MA-slope filter and an $8,000 basket stop.</p>
 <p class="live-h">Live · cumulative since launch (live since: 2026-07-09)</p>
 <div class="figs"><div class="f"><span class="fl">Cumulative return</span><span class="fv">+231.9%</span></div><div class="f"><span class="fl">Max drawdown</span><span class="fv loss">58.8%</span></div></div>
-<div class="facts"><span>Minimum capital<b>$30,000</b></span><span>Starting capital<b>$10,000</b></span></div>
+<div class="facts"><span>Minimum capital<b>$10,000</b></span><span>Starting capital<b>$10,000</b></span></div>
 <div class="actions"><a class="btn" href="ea/falcon.html">View details</a><a class="link-arrow" href="#calc">Allocate</a></div>
 <p class="card-foot">Live figures update daily from the same accounts as the Telegram report; backtests are for reference only.</p>
 </article>
@@ -73,7 +73,7 @@
 <p class="sub">An H1-signal grid strategy with separate long and short baskets; either basket closes at a loss of 10% of capital.</p>
 <p class="live-h">Live · cumulative since launch (live since: 2026-03-06)</p>
 <div class="figs"><div class="f"><span class="fl">Cumulative return</span><span class="fv">+53.4%</span></div><div class="f"><span class="fl">Max drawdown</span><span class="fv loss">42.8%</span></div></div>
-<div class="facts"><span>Minimum capital<b>$100,000</b></span><span>Starting capital<b>$200,000</b></span></div>
+<div class="facts"><span>Minimum capital<b>$200,000</b></span><span>Starting capital<b>$200,000</b></span></div>
 <div class="actions"><a class="btn" href="ea/shuangwei.html">View details</a><a class="link-arrow" href="#calc">Allocate</a></div>
 <p class="card-foot">Live figures update daily from the same accounts as the Telegram report; backtests are for reference only.</p>
 </article>
@@ -103,7 +103,7 @@
 <div class="calc-row"><span class="cur">$</span><input id="amt" type="number" inputmode="numeric" min="0" step="1000" value="50000"></div>
 <div class="calc-quick"><button data-v="5000">5K</button><button data-v="10000">10K</button><button data-v="30000">30K</button><button data-v="100000">100K</button><button data-v="300000">300K</button></div>
 <div class="calc-pick"><div class="cw-t">Pick strategies to allocate</div><label><input type="checkbox" value="combo" checked><span>Gold Combo</span><em>35%</em></label><label><input type="checkbox" value="wings" checked><span>Shuang Yi</span><em>35%</em></label><label><input type="checkbox" value="sw" checked><span>Shuang Wei</span><em>15%</em></label><label><input type="checkbox" value="falcon" checked><span>Golden Falcon</span><em>15%</em></label><div class="cw-m">Pick at least one. If you pick only some, these weights are re-split among them.</div></div>
-<div class="calc-w"><div class="cw-m">Standard-account minimums: Shuang Wei $100,000, Golden Falcon $30,000, Gold Combo and Shuang Yi $10,000 each. Below that, a cent account is used; its minimum is 1/100 of the amounts above.</div></div>
+<div class="calc-w"><div class="cw-m">Standard-account minimums: Shuang Wei $200,000; Golden Falcon, Gold Combo and Shuang Yi $10,000 each. Below that, a cent account is used; its minimum is 1/100 of the amounts above.</div></div>
 </div>
 <div class="calc-out">
 <div id="calc-msg" class="calc-msg" hidden></div>
@@ -161,8 +161,8 @@
 var S=[
  {k:'combo',name:'Gold Combo',w:35,min:10000,combo:true},
  {k:'wings',name:'Shuang Yi',w:35,min:10000,base:10000,net:16898.43,mo:11.105,dd:2584.30},
- {k:'sw',name:'Shuang Wei',w:15,min:100000,base:100000,net:13559.18,mo:11.105,dd:27847.46},
- {k:'falcon',name:'Golden Falcon',w:15,min:30000,base:30000,net:14460.45,mo:10.875,dd:8610.20}
+ {k:'sw',name:'Shuang Wei',w:15,min:200000,base:100000,net:13559.18,mo:11.105,dd:27847.46},
+ {k:'falcon',name:'Golden Falcon',w:15,min:10000,base:30000,net:14460.45,mo:10.875,dd:8610.20}
 ];
 var COMBO={lot:0.1,net:93811.25,mo:35.12,dd:7681.84,worst:10763.38}; // 1萬版 0.1 手
 function comboTier(bal){ // bal：帳戶餘額（美元或美分）

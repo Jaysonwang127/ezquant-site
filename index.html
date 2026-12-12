@@ -62,7 +62,7 @@
 <p class="sub">限定时段内按价格间距分层加仓，整篮获利出场；M15 均线斜率滤网与 $8,000 整篮止损。</p>
 <p class="live-h">实盘 · 自上线起累计（上线日：2026-07-09）</p>
 <div class="figs"><div class="f"><span class="fl">累计报酬</span><span class="fv">+231.9%</span></div><div class="f"><span class="fl">最大回撤</span><span class="fv loss">58.8%</span></div></div>
-<div class="facts"><span>最低资金<b>$30,000</b></span><span>起始资金<b>$10,000</b></span></div>
+<div class="facts"><span>最低资金<b>$10,000</b></span><span>起始资金<b>$10,000</b></span></div>
 <div class="actions"><a class="btn" href="ea/falcon.html">查看详情</a><a class="link-arrow" href="#calc">试算分配</a></div>
 <p class="card-foot">实盘数字每日更新，与 Telegram 每日战报同一批账号；回测仅供参考，不代表未来结果。</p>
 </article>
@@ -73,7 +73,7 @@
 <p class="sub">H1 讯号的网格加仓策略，多空篮子各自管理，任一篮子亏损达本金 10% 即整篮止损。</p>
 <p class="live-h">实盘 · 自上线起累计（上线日：2026-03-06）</p>
 <div class="figs"><div class="f"><span class="fl">累计报酬</span><span class="fv">+53.4%</span></div><div class="f"><span class="fl">最大回撤</span><span class="fv loss">42.8%</span></div></div>
-<div class="facts"><span>最低资金<b>$100,000</b></span><span>起始资金<b>$200,000</b></span></div>
+<div class="facts"><span>最低资金<b>$200,000</b></span><span>起始资金<b>$200,000</b></span></div>
 <div class="actions"><a class="btn" href="ea/shuangwei.html">查看详情</a><a class="link-arrow" href="#calc">试算分配</a></div>
 <p class="card-foot">实盘数字每日更新，与 Telegram 每日战报同一批账号；回测仅供参考，不代表未来结果。</p>
 </article>
@@ -103,7 +103,7 @@
 <div class="calc-row"><span class="cur">$</span><input id="amt" type="number" inputmode="numeric" min="0" step="1000" value="50000"></div>
 <div class="calc-quick"><button data-v="5000">5 千</button><button data-v="10000">1 万</button><button data-v="30000">3 万</button><button data-v="100000">10 万</button><button data-v="300000">30 万</button></div>
 <div class="calc-pick"><div class="cw-t">选择要配置的策略</div><label><input type="checkbox" value="combo" checked><span>黄金组合</span><em>35%</em></label><label><input type="checkbox" value="wings" checked><span>黄金双翼</span><em>35%</em></label><label><input type="checkbox" value="sw" checked><span>黄金双卫</span><em>15%</em></label><label><input type="checkbox" value="falcon" checked><span>Golden Falcon</span><em>15%</em></label><div class="cw-m">至少勾选 1 套。只勾选部分策略时，按上述比例在已选策略间重新分配。</div></div>
-<div class="calc-w"><div class="cw-m">标准账户最低资金：黄金双卫 $100,000、Golden Falcon $30,000、黄金组合与黄金双翼各 $10,000。不足时改用美分账户，最低为上述金额的 1/100。</div></div>
+<div class="calc-w"><div class="cw-m">标准账户最低资金：黄金双卫 $200,000、Golden Falcon、黄金组合与黄金双翼各 $10,000。不足时改用美分账户，最低为上述金额的 1/100。</div></div>
 </div>
 <div class="calc-out">
 <div id="calc-msg" class="calc-msg" hidden></div>
@@ -161,8 +161,8 @@
 var S=[
  {k:'combo',name:'黄金组合',w:35,min:10000,combo:true},
  {k:'wings',name:'黄金双翼',w:35,min:10000,base:10000,net:16898.43,mo:11.105,dd:2584.30},
- {k:'sw',name:'黄金双卫',w:15,min:100000,base:100000,net:13559.18,mo:11.105,dd:27847.46},
- {k:'falcon',name:'Golden Falcon',w:15,min:30000,base:30000,net:14460.45,mo:10.875,dd:8610.20}
+ {k:'sw',name:'黄金双卫',w:15,min:200000,base:100000,net:13559.18,mo:11.105,dd:27847.46},
+ {k:'falcon',name:'Golden Falcon',w:15,min:10000,base:30000,net:14460.45,mo:10.875,dd:8610.20}
 ];
 var COMBO={lot:0.1,net:93811.25,mo:35.12,dd:7681.84,worst:10763.38}; // 1萬版 0.1 手
 function comboTier(bal){ // bal：帳戶餘額（美元或美分）
