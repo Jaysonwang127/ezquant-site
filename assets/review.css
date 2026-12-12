@@ -6,21 +6,21 @@
 .rv-curve svg{display:block;width:100%;height:200px}
 .rv-curve .line{fill:none;stroke:var(--accent);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .rv-curve .base{stroke:var(--line);stroke-dasharray:4 4;stroke-width:1;vector-effect:non-scaling-stroke}
-.rv-curve figcaption{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-soft);margin-top:8px;flex-wrap:wrap}
+.rv-curve figcaption{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--ink-soft);margin-top:8px;flex-wrap:wrap}
 .rv-fit{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .rv-fit h4{margin:0 0 8px}
 .rv-open{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px;max-width:var(--text-max)}
-.rv-open h3{margin:0 0 12px;font-size:18px}
+.rv-open h3{margin:0 0 12px;font-size:20px}
 .rv-open p{margin:0 0 8px}
-.rv-step{font-size:14px;color:var(--ink-soft)}
+.rv-step{font-size:16px;color:var(--ink-soft)}
 .rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
 .rv-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;color:var(--ink)}
 .rv-card:hover{border-color:var(--accent);text-decoration:none}
-.rv-card h3{margin:10px 0 6px;font-size:18px}
-.rv-card p{margin:0 0 12px;font-size:14px;line-height:1.7;color:var(--ink-soft)}
+.rv-card h3{margin:10px 0 6px;font-size:20px}
+.rv-card p{margin:0 0 12px;font-size:16px;line-height:1.7;color:var(--ink-soft)}
 .rv-nums{display:flex;gap:20px}
 .rv-nums span{display:flex;flex-direction:column}
-.rv-nums small{color:var(--ink-soft);font-size:12px}
-.rv-nums b{font-size:18px;font-weight:400;font-variant-numeric:tabular-nums}
-.rv-sub{font-size:14px;color:var(--ink-soft)}
+.rv-nums small{color:var(--ink-soft);font-size:14px}
+.rv-nums b{font-size:20px;font-weight:400;font-variant-numeric:tabular-nums}
+.rv-sub{font-size:16px;color:var(--ink-soft)}
 @media (max-width:720px){.rv-fit{grid-template-columns:1fr}.rv-open{padding:24px 20px}.rv-curve svg{height:160px}}
