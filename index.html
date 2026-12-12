@@ -180,6 +180,7 @@ var MIN_TOTAL=1000;
 function render(){
   var a=Math.max(0,Math.floor(+amt.value||0));
   var rows=a>=MIN_TOTAL?alloc(a):[];
+  document.querySelectorAll('.calc-pick label').forEach(function(l){var i=l.querySelector('input'),e=l.querySelector('em');if(!i||!e)return;var r=rows.filter(function(x){return x.s.k===i.value;})[0];e.textContent=!i.checked?'—':(r?Math.round(r.a/a*100)+'%':(rows.length?'资金不足':'—'));});
   tb.innerHTML='';tf.innerHTML='';sum.innerHTML='';
   if(!picked().length){msg.hidden=false;msg.textContent='请至少勾选 1 套策略。';tbl.hidden=true;return;}
   if(!rows.length){msg.hidden=false;msg.textContent='建议最低投入 $1,000（使用美分账户）。';tbl.hidden=true;return;}
