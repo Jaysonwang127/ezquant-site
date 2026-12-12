@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>黄金双卫｜EZQUANT 黄金 EA</title>
-<meta name="description" content="顺势加码 × 动态网格补单，多空篮子各设本金 10% 止损">
+<meta name="description" content="顺势加码 × 动态网格补单，多空篮子各设 $20,000 金额止损">
 <link rel="alternate" hreflang="zh-Hans" href="https://ezquant.com/ea/shuangwei.html">
 <link rel="alternate" hreflang="en" href="https://ezquant.com/en/ea/shuangwei.html">
 <link rel="alternate" hreflang="x-default" href="https://ezquant.com/ea/shuangwei.html">
@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="EZQUANT">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="黄金双卫｜EZQUANT 黄金 EA">
-<meta property="og:description" content="顺势加码 × 动态网格补单，多空篮子各设本金 10% 止损">
+<meta property="og:description" content="顺势加码 × 动态网格补单，多空篮子各设 $20,000 金额止损">
 <meta property="og:image" content="https://ezquant.com/assets/og-zh.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,8 +27,8 @@
 <section class="detail-hero"><div class="container">
 <div class="tags"><span class="risk">进取</span><span class="tag">网格对冲</span><span class="tag">MT5</span></div>
 <h1>黄金双卫</h1>
-<p class="subtitle">顺势加码 × 动态网格补单，多空篮子各设本金 10% 止损</p>
-<div class="meta-row"><div>本金<strong>$200,000</strong></div><div>讯号周期<strong>H1</strong></div><div>篮子止损<strong>本金 10%（$20,000）</strong></div><div>起始手数<strong>0.06 手</strong></div></div>
+<p class="subtitle">顺势加码 × 动态网格补单，多空篮子各设 $20,000 金额止损</p>
+<div class="meta-row"><div>最低资金<strong>$100,000</strong></div><div>讯号周期<strong>H1</strong></div><div>篮子止损<strong>$20,000（20 万参数）</strong></div><div>起始手数<strong>0.06 手</strong></div></div>
 </div></section>
 
 <section class="detail-section" id="live"><div class="container">
@@ -65,19 +65,19 @@
 <h2>风控与出场</h2>
 <table><thead><tr><th>顺序</th><th>机制</th><th>触发条件</th><th>动作</th></tr></thead><tbody>
 <tr><td>1</td><td>点差过滤</td><td>点差超过设定上限</td><td>暂停新单与加仓</td></tr>
-<tr><td>2</td><td>篮子金额止损</td><td>某方向浮亏（含手续费、库存费）达本金 10%（$20,000）</td><td>平掉该方向全部持仓并删除挂单</td></tr>
+<tr><td>2</td><td>篮子金额止损</td><td>某方向浮亏（含手续费、库存费）达 $20,000（20 万参数）</td><td>平掉该方向全部持仓并删除挂单</td></tr>
 <tr><td>3</td><td>统一止盈</td><td>持仓均价达到目标点数</td><td>该方向整批平仓</td></tr>
 <tr><td>4</td><td>浮盈金额出场</td><td>多单、空单或总体浮盈达设定金额</td><td>对应方向或整批平仓</td></tr>
 <tr><td>5</td><td>均价追踪止盈</td><td>浮盈启动后价格回撤达设定点数</td><td>该方向整批平仓，锁住浮盈</td></tr>
 <tr><td>6</td><td>首尾对冲削单</td><td>层数达门槛，且首尾两笔合并为正</td><td>两笔独立对冲平仓，消化持仓量</td></tr>
 </tbody></table>
-<p class="notice">网格加仓结构在单边行情中仍会累积浮亏；篮子止损的作用是把单一方向的亏损限制在本金 10% 左右，触发时会实际认赔。</p>
+<p class="notice">网格加仓结构在单边行情中仍会累积浮亏；篮子止损的作用是把单一方向的亏损限制在约 $20,000（10 万资金约 20%），触发时会实际认赔。</p>
 </div></section>
 
 <section class="detail-section" id="fit"><div class="container">
 <h2>资金与适用对象</h2>
 <ul class="audience">
-<li>设定按 20 万美元设计；资金不足时可用 20 万美分（实际 $2,000）的美分账户运行同一套设定，盈亏按 1/100 计算。上方回测为 10 万参数版本（篮损 $10,000）。</li>
+<li>最低资金 $100,000（实盘观摩账号即以 10 万美元运行 20 万参数，报酬以 20 万计）；资金不足时可用 10 万美分（实际 $1,000）的美分账户运行，盈亏按 1/100 计算。上方回测为 10 万参数版本（篮损 $10,000）。</li>
 <li>需要 MT5 对冲（Hedging）账户，建议 24 小时运行的 VPS。</li>
 <li>适合能接受网格补单带来阶段性浮亏、并理解篮子止损会实际认赔的使用者。</li>
 <li>不适合希望每月稳定获利、或无法承受约 3 成净值回撤的资金。</li>
