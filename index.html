@@ -95,7 +95,7 @@
 <section id="calc"><div class="container">
 <span class="sec-no">二、试算</span>
 <h2>资金分配试算</h2>
-<p class="lead">勾选想配置的策略，再输入预计投入的总资金（美元）。回测收益相对回撤较好的策略占比较高。某策略分到的资金不到它的标准账户最低资金时，改用美分账户运行：例如黄金双卫按 10 万美元设计，可以用 10 万美分（实际 $1,000）运行同一套设定，盈亏也按 1/100 计算。</p>
+<p class="lead">勾选想配置的策略，再输入预计投入的总资金（美元）。回测收益相对回撤较好的策略占比较高。某策略分到的资金不到它的标准账户最低资金时，改用美分账户运行：例如黄金双卫按 20 万美元设计，可以用 20 万美分（实际约 $2,000）运行同一套设定，盈亏也按 1/100 计算。</p>
 <div class="calc">
 <div class="calc-in">
 <label for="amt">计划投入资金（USD）</label>
@@ -152,19 +152,14 @@
 </div></footer>
 <script>
 (function(){
-// 回測數據：組合 2024–2026（每年從起始資金分段重跑），其餘 2026 年
-// 雙衛 v1.67：XAUUSD.TM $100k 2026.01.01–12.05 +13,559.18、淨值回撤 27,847.46（results_sw2026_site_nce 2）
-// Falcon AB＋M15 斜率濾網＋籃損 8000：XAUUSD.TM $30k 2026.01.01–11.28 +14,460.45、淨值回撤 8,610.20（results_gfsl8_nce 10–12）
-// 雙翼 v1.03：STARTRADER XAUUSD+ 真實 tick $10k 2026.01.01–12.05 +16,898.43、淨值回撤 2,584.30（results_gw_v103_st 2）
-// 組合 1萬版 0.1 手（黃金組合EA_1萬.ex5 12-07）：XAUUSD.TM $10k，2024 +10,763.38／2025 +36,998.65／2026.01–12.05 +46,049.22，最大淨值回撤 7,681.84（results.db 2051–2053）；損益與回撤和手數成正比
 var S=[
  {k:'combo',name:'黄金组合',w:35,min:10000,combo:true},
  {k:'wings',name:'黄金双翼',w:35,min:10000,base:10000,net:16898.43,mo:11.105,dd:2584.30},
  {k:'sw',name:'黄金双卫',w:15,min:200000,base:100000,net:13559.18,mo:11.105,dd:27847.46},
  {k:'falcon',name:'Golden Falcon',w:15,min:10000,base:30000,net:14460.45,mo:10.875,dd:8610.20}
 ];
-var COMBO={lot:0.1,net:93811.25,mo:35.12,dd:7681.84,worst:10763.38}; // 1萬版 0.1 手
-function comboTier(bal){ // bal：帳戶餘額（美元或美分）
+var COMBO={lot:0.1,net:93811.25,mo:35.12,dd:7681.84,worst:10763.38};
+function comboTier(bal){
   if(bal>=100000){var lot=Math.floor(0.3*bal/100000*100)/100;return {n:'10万版',lot:lot,x:bal/100000};}
   if(bal>=30000) return {n:'3万版',lot:0.2};
   return {n:'1万版',lot:0.1};
@@ -177,7 +172,7 @@ function alloc(amt){
   var act=picked();
   while(act.length){
     var tw=act.reduce(function(s,x){return s+x.w;},0);
-    var low=act.filter(function(x){return amt*x.w/tw<x.min/100;}); // 連美分帳戶都不夠
+    var low=act.filter(function(x){return amt*x.w/tw<x.min/100;});
     if(!low.length) return act.map(function(x){return {s:x,a:amt*x.w/tw};});
     low.sort(function(a,b){return b.min/b.w-a.min/a.w;});
     act.splice(act.indexOf(low[0]),1);

@@ -95,7 +95,7 @@
 <section id="calc"><div class="container">
 <span class="sec-no">02 Calculator</span>
 <h2>Allocation calculator</h2>
-<p class="lead">Pick the strategies you want, then enter the total capital you plan to invest (USD). Strategies with better backtest return relative to drawdown get a larger share. When a strategy's share is below its standard-account minimum, it runs on a cent account instead: Shuang Wei, for example, is designed for $100,000 and can run the same settings on a 100,000-cent account (actually $1,000), with profit and loss at 1/100.</p>
+<p class="lead">Pick the strategies you want, then enter the total capital you plan to invest (USD). Strategies with better backtest return relative to drawdown get a larger share. When a strategy's share is below its standard-account minimum, it runs on a cent account instead: Shuang Wei, for example, is designed for $200,000 and can run the same settings on a 200,000-cent account (about $2,000), with profit and loss at 1/100.</p>
 <div class="calc">
 <div class="calc-in">
 <label for="amt">Planned capital (USD)</label>
@@ -152,19 +152,14 @@
 </div></footer>
 <script>
 (function(){
-// 回測數據：組合 2024–2026（每年從起始資金分段重跑），其餘 2026 年
-// 雙衛 v1.67：XAUUSD.TM $100k 2026.01.01–12.05 +13,559.18、淨值回撤 27,847.46（results_sw2026_site_nce 2）
-// Falcon AB＋M15 斜率濾網＋籃損 8000：XAUUSD.TM $30k 2026.01.01–11.28 +14,460.45、淨值回撤 8,610.20（results_gfsl8_nce 10–12）
-// 雙翼 v1.03：STARTRADER XAUUSD+ 真實 tick $10k 2026.01.01–12.05 +16,898.43、淨值回撤 2,584.30（results_gw_v103_st 2）
-// 組合 1萬版 0.1 手（黃金組合EA_1萬.ex5 12-07）：XAUUSD.TM $10k，2024 +10,763.38／2025 +36,998.65／2026.01–12.05 +46,049.22，最大淨值回撤 7,681.84（results.db 2051–2053）；損益與回撤和手數成正比
 var S=[
  {k:'combo',name:'Gold Combo',w:35,min:10000,combo:true},
  {k:'wings',name:'Shuang Yi',w:35,min:10000,base:10000,net:16898.43,mo:11.105,dd:2584.30},
  {k:'sw',name:'Shuang Wei',w:15,min:200000,base:100000,net:13559.18,mo:11.105,dd:27847.46},
  {k:'falcon',name:'Golden Falcon',w:15,min:10000,base:30000,net:14460.45,mo:10.875,dd:8610.20}
 ];
-var COMBO={lot:0.1,net:93811.25,mo:35.12,dd:7681.84,worst:10763.38}; // 1萬版 0.1 手
-function comboTier(bal){ // bal：帳戶餘額（美元或美分）
+var COMBO={lot:0.1,net:93811.25,mo:35.12,dd:7681.84,worst:10763.38};
+function comboTier(bal){
   if(bal>=100000){var lot=Math.floor(0.3*bal/100000*100)/100;return {n:'100K version',lot:lot,x:bal/100000};}
   if(bal>=30000) return {n:'30K version',lot:0.2};
   return {n:'10K version',lot:0.1};
@@ -177,7 +172,7 @@ function alloc(amt){
   var act=picked();
   while(act.length){
     var tw=act.reduce(function(s,x){return s+x.w;},0);
-    var low=act.filter(function(x){return amt*x.w/tw<x.min/100;}); // 連美分帳戶都不夠
+    var low=act.filter(function(x){return amt*x.w/tw<x.min/100;});
     if(!low.length) return act.map(function(x){return {s:x,a:amt*x.w/tw};});
     low.sort(function(a,b){return b.min/b.w-a.min/a.w;});
     act.splice(act.indexOf(low[0]),1);
