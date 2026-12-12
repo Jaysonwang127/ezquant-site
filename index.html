@@ -107,13 +107,13 @@
 <div class="calc-out">
 <div id="calc-msg" class="calc-msg" hidden></div>
 <div class="calc-table-wrap"><table class="calc-table" id="calc-table">
-<thead><tr><th>策略</th><th class="num">分配金额</th><th>账户与设定</th><th class="num">参考月收益</th><th class="num">参考年收益</th><th class="num">最大回撤参考</th></tr></thead>
+<thead><tr><th>策略</th><th class="num">分配金额</th><th>账户与设定</th><th class="num">参考月收益</th><th class="num">近三个月合计</th><th class="num">最大回撤参考</th></tr></thead>
 <tbody></tbody>
 <tfoot></tfoot>
 </table></div>
 <div class="calc-sum" id="calc-sum"></div>
 <!--live:calcnote-->
-<p class="calc-note">以下按实盘观摩账号近三个月（2026-09-11 至 2026-12-11，每日自动更新）换算，不是对未来的承诺。参考月收益＝期间平均每月已平仓损益，按分配资金等比例换算（黄金组合以 1 万参数、黄金双卫以 20 万参数为 1 倍）；黄金双翼上线未满三个月，取 2026-11-12 起；年收益＝月收益 ×12，不计复利。「最大回撤参考」＝同期含浮亏的最大净值回落，按资金比例换算，各策略的回撤不一定同时发生。近三个月的表现可能比更长期间好或差。美分账户的品种规格依券商而定，使用前请先确认。过去表现不代表未来结果。</p>
+<p class="calc-note">以下按实盘观摩账号近三个月（2026-09-11 至 2026-12-11，每日自动更新）换算，不是对未来的承诺。参考月收益＝期间平均每月已平仓损益，按分配资金等比例换算（黄金组合以 1 万参数、黄金双卫以 20 万参数为 1 倍）；黄金双翼上线未满三个月，取 2026-11-12 起；「近三个月合计」＝期间实际已平仓损益合计，同样按分配资金换算，不外推、不计复利。「最大回撤参考」＝同期含浮亏的最大净值回落，按资金比例换算，各策略的回撤不一定同时发生。近三个月的表现可能比更长期间好或差。美分账户的品种规格依券商而定，使用前请先确认。过去表现不代表未来结果。</p>
 <!--/live:calcnote-->
 </div>
 </div>
@@ -150,10 +150,10 @@
 (function(){
 /*live:calc*/
 var S=[
- {k:'combo',name:'黄金组合',w:35,min:10000,base:10000,m:2959.46,dd:5133.92},
- {k:'wings',name:'黄金双翼',w:35,min:10000,base:10000,m:1671.69,dd:862.90},
- {k:'sw',name:'黄金双卫',w:15,min:100000,base:200000,m:7669.78,dd:13858.55},
- {k:'falcon',name:'Golden Falcon',w:15,min:10000,base:10000,m:3984.78,dd:4028.05}
+ {k:'combo',name:'黄金组合',w:35,min:10000,base:10000,m:2959.46,t:8944.50,dd:5133.92},
+ {k:'wings',name:'黄金双翼',w:35,min:10000,base:10000,m:1671.69,t:1647.53,dd:862.90},
+ {k:'sw',name:'黄金双卫',w:15,min:100000,base:200000,m:7669.78,t:23180.69,dd:13858.55},
+ {k:'falcon',name:'Golden Falcon',w:15,min:10000,base:10000,m:3984.78,t:12043.35,dd:4028.05}
 ];
 var COMBO={lot:0.1,m:2959.46,dd:5133.92};
 /*/live:calc*/
@@ -189,7 +189,7 @@ function render(){
   if(!picked().length){msg.hidden=false;msg.textContent='请至少勾选 1 套策略。';tbl.hidden=true;return;}
   if(!rows.length){msg.hidden=false;msg.textContent='建议最低投入 $1,000（使用美分账户）。';tbl.hidden=true;return;}
   msg.hidden=true;tbl.hidden=false;
-  var tm=0,tdd=0,cent=false;
+  var tm=0,tt=0,t3=0,tdd=0,cent=false;
   rows.forEach(function(r){
     var s=r.s,std=r.a>=s.min,bal=std?r.a:r.a*100,unit=std?1:0.01,acc,set,m,dd;
     if(!std)cent=true;
@@ -201,19 +201,19 @@ function render(){
     }else{
       var x=bal/s.base;
       set='手数 ×'+x.toFixed(2)+'（以 '+(s.base/10000)+' 万设定为 1 倍）';
-      m=s.m/s.base*r.a;dd=s.dd/s.base*r.a;
+      m=s.m/s.base*r.a;dd=s.dd/s.base*r.a;t3=s.t/s.base*r.a;
     }
     var pct=(r.a/a*100).toFixed(0)+'%';
     var tr=document.createElement('tr');
     tr.innerHTML='<td>'+s.name+'</td><td class="num">'+f(r.a)+' <small>'+pct+'</small></td><td>'+acc+'<br><small>'+set+'</small></td>'+
-      '<td class="num '+(m>=0?'pos':'neg')+'">'+sg(m)+'</td><td class="num '+(m>=0?'pos':'neg')+'">'+sg(m*12)+'</td>'+
+      '<td class="num '+(m>=0?'pos':'neg')+'">'+sg(m)+'</td><td class="num '+(t3>=0?'pos':'neg')+'">'+sg(t3)+'</td>'+
       '<td class="num neg">−'+f(dd)+'</td>';
     tb.appendChild(tr);
-    tm+=m;tdd+=dd;
+    tm+=m;tt+=t3;tdd+=dd;
   });
-  tf.innerHTML='<tr><td>合计</td><td class="num">'+f(a)+'</td><td></td><td class="num">'+sg(tm)+'</td><td class="num">'+sg(tm*12)+'</td><td class="num neg">−'+f(tdd)+'</td></tr>';
+  tf.innerHTML='<tr><td>合计</td><td class="num">'+f(a)+'</td><td></td><td class="num">'+sg(tm)+'</td><td class="num">'+sg(tt)+'</td><td class="num neg">−'+f(tdd)+'</td></tr>';
   sum.innerHTML='<div class="cs"><span class="cl">参考月收益（近三个月实盘）</span><span class="cv">'+sg(tm)+'</span><span class="cp">约 '+(tm/a*100).toFixed(1)+'% / 月</span></div>'+
-    '<div class="cs"><span class="cl">参考年收益（近三个月实盘 ×12，不计复利）</span><span class="cv">'+sg(tm*12)+'</span></div>'+
+    '<div class="cs"><span class="cl">近三个月实盘合计</span><span class="cv">'+sg(tt)+'</span></div>'+
     '<div class="cs"><span class="cl">按近三个月最大回撤换算，最坏情况可能浮亏</span><span class="cv neg">−'+f(tdd)+'</span><span class="cp">约 '+(tdd/a*100).toFixed(0)+'% ・ 各策略回撤未必同时发生</span></div>'+
     (cent?'<div class="cs-note">美分账户：1 美元＝100 美分，盈亏同样按 1/100 换算成美元，上表金额都已换算成美元。</div>':'');
 }

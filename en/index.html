@@ -107,13 +107,13 @@
 <div class="calc-out">
 <div id="calc-msg" class="calc-msg" hidden></div>
 <div class="calc-table-wrap"><table class="calc-table" id="calc-table">
-<thead><tr><th>Strategy</th><th class="num">Allocation</th><th>Account &amp; setting</th><th class="num">Ref. monthly</th><th class="num">Ref. yearly</th><th class="num">Ref. max drawdown</th></tr></thead>
+<thead><tr><th>Strategy</th><th class="num">Allocation</th><th>Account &amp; setting</th><th class="num">Ref. monthly</th><th class="num">Last 3 months total</th><th class="num">Ref. max drawdown</th></tr></thead>
 <tbody></tbody>
 <tfoot></tfoot>
 </table></div>
 <div class="calc-sum" id="calc-sum"></div>
 <!--live:calcnote-->
-<p class="calc-note">Figures are converted from the live observation accounts over the last three months (2026-09-11 to 2026-12-11, updated daily); they are not a promise. Reference profit = average monthly closed P&amp;L in that period, scaled to the allocated capital (Gold Combo relative to its 10K set, Shuang Wei to its 200K set). Shuang Yi has been live for less than three months, so it uses data since 2026-11-12. Yearly = monthly × 12, no compounding. "Ref. max drawdown" = the largest equity decline (floating losses included) in the same period, scaled to capital; drawdowns of different strategies don't necessarily happen at the same time. Three months can look better or worse than a longer period. Cent-account symbol specifications vary by broker — check before you start. Past performance does not indicate future results.</p>
+<p class="calc-note">Figures are converted from the live observation accounts over the last three months (2026-09-11 to 2026-12-11, updated daily); they are not a promise. Reference profit = average monthly closed P&amp;L in that period, scaled to the allocated capital (Gold Combo relative to its 10K set, Shuang Wei to its 200K set). Shuang Yi has been live for less than three months, so it uses data since 2026-11-12. "Last 3 months total" = the actual closed P&amp;L over the period, scaled the same way; not extrapolated, no compounding. "Ref. max drawdown" = the largest equity decline (floating losses included) in the same period, scaled to capital; drawdowns of different strategies don't necessarily happen at the same time. Three months can look better or worse than a longer period. Cent-account symbol specifications vary by broker — check before you start. Past performance does not indicate future results.</p>
 <!--/live:calcnote-->
 </div>
 </div>
@@ -150,10 +150,10 @@
 (function(){
 /*live:calc*/
 var S=[
- {k:'combo',name:'Gold Combo',w:35,min:10000,base:10000,m:2959.46,dd:5133.92},
- {k:'wings',name:'Shuang Yi',w:35,min:10000,base:10000,m:1671.69,dd:862.90},
- {k:'sw',name:'Shuang Wei',w:15,min:100000,base:200000,m:7669.78,dd:13858.55},
- {k:'falcon',name:'Golden Falcon',w:15,min:10000,base:10000,m:3984.78,dd:4028.05}
+ {k:'combo',name:'Gold Combo',w:35,min:10000,base:10000,m:2959.46,t:8944.50,dd:5133.92},
+ {k:'wings',name:'Shuang Yi',w:35,min:10000,base:10000,m:1671.69,t:1647.53,dd:862.90},
+ {k:'sw',name:'Shuang Wei',w:15,min:100000,base:200000,m:7669.78,t:23180.69,dd:13858.55},
+ {k:'falcon',name:'Golden Falcon',w:15,min:10000,base:10000,m:3984.78,t:12043.35,dd:4028.05}
 ];
 var COMBO={lot:0.1,m:2959.46,dd:5133.92};
 /*/live:calc*/
@@ -189,7 +189,7 @@ function render(){
   if(!picked().length){msg.hidden=false;msg.textContent='Please pick at least one strategy.';tbl.hidden=true;return;}
   if(!rows.length){msg.hidden=false;msg.textContent='Suggested minimum is $1,000 (using cent accounts).';tbl.hidden=true;return;}
   msg.hidden=true;tbl.hidden=false;
-  var tm=0,tw=0,tdd=0,cent=false;
+  var tm=0,tw=0,tt=0,t3=0,tdd=0,cent=false;
   rows.forEach(function(r){
     var s=r.s,std=r.a>=s.min,bal=std?r.a:r.a*100,unit=std?1:0.01,acc,set,m,w,dd;
     if(!std)cent=true;
@@ -201,20 +201,20 @@ function render(){
     }else{
       var x=bal/s.base;
       set='Lots ×'+x.toFixed(2)+' (vs. the $'+(s.base/1000)+'K setting)';
-      m=s.m/s.base*r.a;dd=s.dd/s.base*r.a;
+      m=s.m/s.base*r.a;dd=s.dd/s.base*r.a;t3=s.t/s.base*r.a;
     }
     var pct=(r.a/a*100).toFixed(0)+'%';
     var tr=document.createElement('tr');
     tr.innerHTML='<td>'+s.name+'</td><td class="num">'+f(r.a)+' <small>'+pct+'</small></td><td>'+acc+'<br><small>'+set+'</small></td>'+
-      '<td class="num '+(m>=0?'pos':'neg')+'">'+sg(m)+'</td><td class="num '+(m>=0?'pos':'neg')+'">'+sg(m*12)+'</td>'+
+      '<td class="num '+(m>=0?'pos':'neg')+'">'+sg(m)+'</td><td class="num '+(t3>=0?'pos':'neg')+'">'+sg(t3)+'</td>'+
       '<td class="num neg">−'+f(dd)+'</td>';
     tb.appendChild(tr);
-    tm+=m;tdd+=dd;
+    tm+=m;tt+=t3;tdd+=dd;
   });
-  tf.innerHTML='<tr><td>Total</td><td class="num">'+f(a)+'</td><td></td><td class="num">'+sg(tm)+'</td><td class="num">'+sg(tm*12)+'</td><td class="num neg">−'+f(tdd)+'</td></tr>';
+  tf.innerHTML='<tr><td>Total</td><td class="num">'+f(a)+'</td><td></td><td class="num">'+sg(tm)+'</td><td class="num">'+sg(tt)+'</td><td class="num neg">−'+f(tdd)+'</td></tr>';
   sum.innerHTML='<div class="cs"><span class="cl">Ref. monthly profit (last 3 months live)</span><span class="cv pos">'+sg(tm)+'</span><span class="cp">≈ '+(tm/a*100).toFixed(1)+'% / month</span></div>'+
-    '<div class="cs"><span class="cl">Ref. yearly profit (last 3 months live ×12, no compounding)</span><span class="cv pos">'+sg(tm*12)+'</span></div>'+
-    '<div class="cs"><span class="cl">Worst case at the last 3 months' max drawdown, floating loss could reach</span><span class="cv neg">−'+f(tdd)+'</span><span class="cp">≈ '+(tdd/a*100).toFixed(0)+'% ・ drawdowns may not coincide</span></div>'+
+    '<div class="cs"><span class="cl">Last 3 months live total</span><span class="cv pos">'+sg(tt)+'</span></div>'+
+    '<div class="cs"><span class="cl">Worst case at the last-3-month max drawdown, floating loss could reach</span><span class="cv neg">−'+f(tdd)+'</span><span class="cp">≈ '+(tdd/a*100).toFixed(0)+'% ・ drawdowns may not coincide</span></div>'+
     (cent?'<div class="cs-note">Cent account: $1 = 100 cents; P&amp;L converts back at 1/100 as well. All amounts above are in USD.</div>':'');
 }
 amt.addEventListener('input',render);
