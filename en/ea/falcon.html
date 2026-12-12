@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golden Falcon | EZQUANT Gold EA</title>
+<meta name="description" content="Layered entries by price step within set hours, whole-basket exits, a trend filter and a basket stop">
+<link rel="alternate" hreflang="zh-Hans" href="https://ezquant.com/ea/falcon.html">
+<link rel="alternate" hreflang="en" href="https://ezquant.com/en/ea/falcon.html">
+<link rel="alternate" hreflang="x-default" href="https://ezquant.com/ea/falcon.html">
+<script src="../../assets/analytics.js" defer></script>
+<link rel="canonical" href="https://ezquant.com/en/ea/falcon.html">
+<meta property="og:url" content="https://ezquant.com/en/ea/falcon.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EZQUANT">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Golden Falcon | EZQUANT Gold EA">
+<meta property="og:description" content="Layered entries by price step within set hours, whole-basket exits, a trend filter and a basket stop">
+<meta property="og:image" content="https://ezquant.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&family=Zen+Old+Mincho:wght@500&display=swap">
+<link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="site"><div class="container row">
+<div class="brand"><a href="../index.html">EZQUANT<small>Gold quant strategies</small></a></div>
+<nav><a href="../index.html#products">Strategies</a><a href="../index.html#calc">Calculator</a><a href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram reports</a><a href="../../ea/falcon.html" lang="zh-Hans">中文</a></nav>
+</div></header>
+
+<section class="detail-hero"><div class="container">
+<div class="tags"><span class="risk">Aggressive</span><span class="tag">Session layering</span><span class="tag">MT5</span></div>
+<h1>Golden Falcon</h1>
+<p class="subtitle">Layered entries by price step within set hours, whole-basket exits, a trend filter and a basket stop</p>
+<div class="meta-row"><div>Minimum capital<strong>$30,000</strong></div><div>Filter<strong>M15 MA slope</strong></div><div>Basket stop<strong>$8,000</strong></div><div>Symbol<strong>XAUUSD</strong></div></div>
+</div></section>
+
+<section class="detail-section" id="live"><div class="container">
+<h2>Live (observation account)</h2>
+<table class="live"><tbody><tr><td>Live since</td><td>2026-07-09</td></tr><tr><td>Starting capital</td><td>$10,000</td></tr><tr><td>Cumulative since launch</td><td>+231.9% · to 2026-12-11</td></tr><tr><td>Max drawdown</td><td>58.8%</td></tr><tr><td>How to verify</td><td>Rebuilt minute by minute from account equity (floating P&amp;L included) and reconciled to the account balance; daily reports are public on our Telegram channel</td></tr></tbody></table>
+<p class="note">Live figures update daily and come from the same accounts as the daily Telegram report, counted from each account's first day.</p>
+</div></section>
+
+<section class="detail-section" id="backtest"><div class="container">
+<h2>Backtest</h2>
+<div class="perf-cond"><span><b>Data</b>Backtest</span><span><b>Symbol</b>XAUUSD.TM (ThinkMarkets real spread)</span><span><b>Period</b>2026-01-01 to 2026-11-28</span><span><b>Starting capital</b>$30,000</span></div>
+<div class="perf-kpi"><div class="k"><span class="kl">Net profit</span><span class="kv">+$14,460</span><span class="ks">2026, avg +$1,330 / month</span></div><div class="k"><span class="kl">Return</span><span class="kv">+48.2%</span><span class="ks">net ÷ starting capital</span></div><div class="k"><span class="kl">Max equity drawdown ($)</span><span class="kv">$8,610</span><span class="ks">incl. floating</span></div><div class="k"><span class="kl">Max equity drawdown (%)</span><span class="kv">28.7%</span><span class="ks">÷ starting capital</span></div></div>
+
+<p class="perf-note">Backtest figures, not a live trading record; past performance does not indicate future results. Return = net profit ÷ starting capital, not compounded. Drawdown includes open positions and is divided by starting capital.</p>
+</div></section>
+
+<section class="detail-section" id="logic"><div class="container">
+<h2>How it trades</h2>
+<p>Golden Falcon opens a first order only within set hours and only in the direction of the M15 moving-average slope. If price moves against it, it adds layers at fixed price steps and closes the whole basket at the profit target.</p>
+<table><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody>
+<tr><td>First order</td><td>Within set hours, only in the M15 MA slope direction.</td></tr>
+<tr><td>Layers</td><td>Added at fixed price steps against the position, lot size growing per layer.</td></tr>
+<tr><td>Exit</td><td>The whole basket closes at the profit target; a floating loss of $8,000 closes it at a loss.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="detail-section" id="risk"><div class="container">
+<h2>Risk controls and exits</h2>
+<p class="notice">This is a layering (martingale-type) strategy: floating losses grow in one-way markets. The current version uses the M15 MA slope as a filter and an $8,000 basket stop that realises the loss when hit, so it gets only 15% in the suggested allocation.</p>
+</div></section>
+
+<section class="detail-section" id="fit"><div class="container">
+<h2>Capital and who it suits</h2>
+<ul class="audience">
+<li>At least $30,000 recommended; a cent account runs the same settings on smaller capital.</li>
+<li>Needs an MT5 account; a 24-hour VPS is recommended.</li>
+<li>Suits traders who understand martingale-type risk and accept basket stops; not meant as a sole core strategy.</li>
+</ul>
+</div></section>
+
+<section class="detail-section" id="telegram"><div class="container">
+<h2>See it live or ask a question</h2>
+<p>For strategy details, an observation account or licensing, ask us on Telegram: the channel @ezquantgold posts the daily live report, or message the AI assistant @ezquant_gold_bot.</p>
+<div class="cta"><a class="btn" href="https://t.me/ezquant_gold_bot?start=web_en_ea_falcon" target="_blank" rel="noopener noreferrer">Message the AI assistant</a><a class="link-arrow" href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram channel @ezquantgold</a></div>
+<a class="back" href="../index.html#products">← Back to the four strategies</a>
+</div></section>
+
+<footer class="site"><div class="container">
+<div class="foot-row"><span>© EZQUANT</span><span>WeChat ezmoney50</span><span>Daily live report: <a href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram channel @ezquantgold</a></span><a href="../partner.html">Partnerships</a></div>
+<div class="disclaimer">Backtest and live results on this site are for reference only; past performance does not indicate future results. Gold CFDs are highly leveraged and volatile, and you can lose all of your capital. Grid and layered-entry strategies can carry large floating losses in one-way markets. We provide trading-software licences and technical documentation only. This is not investment advice; we do not trade on your behalf or hold client funds.</div>
+</div></footer>
+</body></html>

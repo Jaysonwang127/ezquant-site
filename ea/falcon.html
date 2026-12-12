@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golden Falcon｜EZQUANT 黄金 EA</title>
+<meta name="description" content="限定时段内按价格间距分层加仓，整篮获利出场，加趋势滤网与整篮止损">
+<link rel="alternate" hreflang="zh-Hans" href="https://ezquant.com/ea/falcon.html">
+<link rel="alternate" hreflang="en" href="https://ezquant.com/en/ea/falcon.html">
+<link rel="alternate" hreflang="x-default" href="https://ezquant.com/ea/falcon.html">
+<script src="../assets/analytics.js" defer></script>
+<link rel="canonical" href="https://ezquant.com/ea/falcon.html">
+<meta property="og:url" content="https://ezquant.com/ea/falcon.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EZQUANT">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Golden Falcon｜EZQUANT 黄金 EA">
+<meta property="og:description" content="限定时段内按价格间距分层加仓，整篮获利出场，加趋势滤网与整篮止损">
+<meta property="og:image" content="https://ezquant.com/assets/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="site"><div class="container row">
+<div class="brand"><a href="../index.html">EZQUANT<small>黄金量化策略</small></a></div>
+<nav><a href="../index.html#products">策略</a><a href="../index.html#calc">试算</a><a href="../review/index.html">评测</a><a href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram 战报</a><a href="../en/ea/falcon.html" lang="en">EN</a></nav>
+</div></header>
+
+<section class="detail-hero"><div class="container">
+<div class="tags"><span class="risk">进取</span><span class="tag">时段分层加仓</span><span class="tag">MT5</span></div>
+<h1>Golden Falcon</h1>
+<p class="subtitle">限定时段内按价格间距分层加仓，整篮获利出场，加趋势滤网与整篮止损</p>
+<div class="meta-row"><div>最低资金<strong>$30,000</strong></div><div>滤网<strong>M15 均线斜率</strong></div><div>整篮止损<strong>$8,000</strong></div><div>品种<strong>XAUUSD</strong></div></div>
+</div></section>
+
+<section class="detail-section" id="live"><div class="container">
+<h2>实盘（观摩账号）</h2>
+<table class="live"><tbody><tr><td>上线日</td><td>2026-07-09</td></tr><tr><td>起始资金</td><td>$10,000</td></tr><tr><td>自上线起累计</td><td>+231.9% · 截至 2026-12-11</td></tr><tr><td>最大回撤</td><td>58.8%</td></tr><tr><td>验证方式</td><td>账户逐分钟净值（含浮动亏损）重建，与账户余额核对一致；每日战报在 Telegram 频道公开</td></tr></tbody></table>
+<p class="note">实盘数字每日更新，与 Telegram 每日战报同一批账号，从账号上线第一天起累计。</p>
+</div></section>
+
+<section class="detail-section" id="backtest"><div class="container">
+<h2>回测绩效</h2>
+<div class="perf-cond"><span><b>数据</b>回测</span><span><b>品种</b>XAUUSD.TM（ThinkMarkets 真实点差）</span><span><b>期间</b>2026-01-01 至 2026-11-28</span><span><b>起始资金</b>$30,000</span></div>
+<div class="perf-kpi"><div class="k"><span class="kl">净利</span><span class="kv">+$14,460</span><span class="ks">2026 年，平均每月 +$1,330</span></div><div class="k"><span class="kl">报酬率</span><span class="kv">+48.2%</span><span class="ks">净利 ÷ 起始资金</span></div><div class="k"><span class="kl">最大净值回撤（金额）</span><span class="kv">$8,610</span><span class="ks">含浮亏</span></div><div class="k"><span class="kl">最大净值回撤（比例）</span><span class="kv">28.7%</span><span class="ks">÷ 起始资金</span></div></div>
+
+<p class="perf-note">以上为回测数字，不是实盘成交纪录；过去表现不代表未来结果。报酬率＝净利 ÷ 起始资金，未计入复利与资金进出。最大净值回撤含未平仓浮亏，以起始资金为分母。</p>
+</div></section>
+
+<section class="detail-section" id="logic"><div class="container">
+<h2>策略逻辑</h2>
+<p>Golden Falcon 只在限定时段内开首单，而且要顺着 M15 均线斜率的方向。价格逆向移动时按固定价格间距分层加仓，整篮达到获利目标后一起平仓。</p>
+<table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
+<tr><td>首单</td><td>限定时段内、顺着 M15 均线斜率方向才开首单。</td></tr>
+<tr><td>加仓</td><td>价格逆向按间距分层加仓，手数随层数放大。</td></tr>
+<tr><td>出场</td><td>整篮达获利目标一起平仓；整篮浮亏达 $8,000 即止损。</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="detail-section" id="risk"><div class="container">
+<h2>风控与出场</h2>
+<p class="notice">本策略属加仓（马丁）类，单边行情中持仓浮亏会扩大。现行版用 M15 均线斜率当滤网，并设 $8,000 整篮止损，触发时会实际认赔。因此在首页的建议配置中只占 15%。</p>
+</div></section>
+
+<section class="detail-section" id="fit"><div class="container">
+<h2>资金与适用对象</h2>
+<ul class="audience">
+<li>建议资金至少 $30,000；资金不足时可用美分账户运行同一套设定。</li>
+<li>需要 MT5 账户，建议 24 小时运行的 VPS。</li>
+<li>适合了解马丁类加仓风险、能接受整篮止损认赔的使用者；不适合当作单一主力策略。</li>
+</ul>
+</div></section>
+
+<section class="detail-section" id="telegram"><div class="container">
+<h2>想看实盘或了解细节</h2>
+<p>想了解策略细节、观摩账号或授权方式，请到 Telegram 询问：频道 @ezquantgold 看每日实盘战报，或直接私信 AI 客服 @ezquant_gold_bot。</p>
+<div class="cta"><a class="btn" href="https://t.me/ezquant_gold_bot?start=web_ea_falcon" target="_blank" rel="noopener noreferrer">私信 AI 客服</a><a class="link-arrow" href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram 频道 @ezquantgold</a></div>
+<a class="back" href="../index.html#products">← 返回四套策略</a>
+</div></section>
+
+<footer class="site"><div class="container">
+<div class="foot-row"><span>© EZQUANT</span><span>微信 ezmoney50</span><span>每日实盘战报：<a href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram 频道 @ezquantgold</a></span><a href="../partner.html">渠道合作</a></div>
+<div class="disclaimer">本站展示的回测与实盘绩效仅供参考，过去表现不代表未来结果。黄金差价合约（CFD）使用高杠杆，价格波动剧烈，可能损失全部本金。网格与分层加仓类策略在单边行情中可能出现大幅浮亏。本站只提供交易软件授权与技术说明，不构成投资建议，不代客操作，不接受资金托管。</div>
+</div></footer>
+</body></html>

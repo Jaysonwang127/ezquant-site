@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黄金双翼 Shuang Yi | EZQUANT Gold EA</title>
+<meta name="description" content="Key-level consolidation breakouts × daily swing breakouts, two strategies in one account">
+<link rel="alternate" hreflang="zh-Hans" href="https://ezquant.com/ea/wings.html">
+<link rel="alternate" hreflang="en" href="https://ezquant.com/en/ea/wings.html">
+<link rel="alternate" hreflang="x-default" href="https://ezquant.com/ea/wings.html">
+<script src="../../assets/analytics.js" defer></script>
+<link rel="canonical" href="https://ezquant.com/en/ea/wings.html">
+<meta property="og:url" content="https://ezquant.com/en/ea/wings.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EZQUANT">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="黄金双翼 Shuang Yi | EZQUANT Gold EA">
+<meta property="og:description" content="Key-level consolidation breakouts × daily swing breakouts, two strategies in one account">
+<meta property="og:image" content="https://ezquant.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&family=Zen+Old+Mincho:wght@500&display=swap">
+<link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="site"><div class="container row">
+<div class="brand"><a href="../index.html">EZQUANT<small>Gold quant strategies</small></a></div>
+<nav><a href="../index.html#products">Strategies</a><a href="../index.html#calc">Calculator</a><a href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram reports</a><a href="../../ea/wings.html" lang="zh-Hans">中文</a></nav>
+</div></header>
+
+<section class="detail-hero"><div class="container">
+<div class="tags"><span class="risk">Balanced</span><span class="tag">Dual breakout</span><span class="tag">MT5</span></div>
+<h1>黄金双翼 Shuang Yi</h1>
+<p class="subtitle">Key-level consolidation breakouts × daily swing breakouts, two strategies in one account</p>
+<div class="meta-row"><div>Minimum capital<strong>$10,000</strong></div><div>Chart<strong>M15</strong></div><div>Entry<strong>Stop orders</strong></div><div>Account<strong>MT5 hedging</strong></div></div>
+</div></section>
+
+<section class="detail-section" id="live"><div class="container">
+<h2>Live (observation account)</h2>
+<table class="live"><tbody><tr><td>Live since</td><td>2026-11-12</td></tr><tr><td>Starting capital</td><td>$10,000</td></tr><tr><td>Cumulative since launch</td><td>+16.5% · to 2026-12-11</td></tr><tr><td>Max drawdown</td><td>8.6%</td></tr><tr><td>How to verify</td><td>Rebuilt minute by minute from account equity (floating P&amp;L included) and reconciled to the account balance; daily reports are public on our Telegram channel</td></tr></tbody></table>
+<p class="note">Live figures update daily and come from the same accounts as the daily Telegram report, counted from each account's first day.</p>
+</div></section>
+
+<section class="detail-section" id="backtest"><div class="container">
+<h2>Backtest</h2>
+<div class="perf-cond"><span><b>Data</b>Backtest</span><span><b>Symbol</b>STARTRADER XAUUSD+ (real quotes)</span><span><b>Period</b>2026-01-01 to 2026-12-05</span><span><b>Starting capital</b>$10,000</span></div>
+<div class="perf-kpi"><div class="k"><span class="kl">Net profit</span><span class="kv">+$16,898</span><span class="ks">2026, avg +$1,522 / month</span></div><div class="k"><span class="kl">Return</span><span class="kv">+169.0%</span><span class="ks">net ÷ starting capital</span></div><div class="k"><span class="kl">Max equity drawdown</span><span class="kv">25.8%</span><span class="ks">incl. floating, $2,584 ÷ capital</span></div><div class="k"><span class="kl">Profit factor</span><span class="kv">2.05</span><span class="ks">gross profit ÷ gross loss</span></div></div>
+
+<p class="perf-note">Backtest figures, not a live trading record; past performance does not indicate future results. Return = net profit ÷ starting capital, not compounded. Drawdown includes open positions and is divided by starting capital.</p>
+</div></section>
+
+<section class="detail-section" id="logic"><div class="container">
+<h2>How it trades</h2>
+<p>Shuang Yi runs two fully independent strategies in one account. Every entry is a stop order that fills only when price gets there; it never chases.</p>
+<h3>Left wing: key-level consolidation breakout</h3>
+<p>Near yesterday's and last week's highs and lows, it waits for a tight M15 range touching the moving average, places a stop order outside the range and puts the stop-loss on the other side. It skips trades when the stop is too wide or the room to the next key level is too small. Half the position takes profit at a near target; the other half moves its stop into profit and trails.</p>
+<h3>Right wing: daily swing breakout</h3>
+<p>It finds daily swing highs and lows not yet broken and places breakout orders in advance, holding longer. Seven sub-strategies use different swing definitions; each keeps only the nearest pending order per direction, which expires automatically.</p>
+</div></section>
+
+<section class="detail-section" id="risk"><div class="container">
+<h2>Risk controls and exits</h2>
+<table><thead><tr><th>Item</th><th>Left wing</th><th>Right wing</th></tr></thead><tbody>
+<tr><td>Stop-loss</td><td>Set on entry, on the far side of the range</td><td>Fixed stop-loss and take-profit on entry</td></tr>
+<tr><td>Lot size</td><td>From risk % and stop distance</td><td>Fixed (default 0.10 lots)</td></tr>
+<tr><td>Position protection</td><td>Stop moves into profit; maximum holding time closes the trade</td><td>Stop moves up once floating profit passes a threshold</td></tr>
+<tr><td>Filters</td><td>Trading hours, Monday pause, pause around major US data, spread and count limits</td><td>No new orders while spread is too wide</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="detail-section" id="fit"><div class="container">
+<h2>Capital and who it suits</h2>
+<ul class="audience">
+<li>Minimum $10,000, MT5 hedging account, 24-hour VPS recommended.</li>
+<li>Entries fill on breakouts, so brokers with heavy slippage hurt results; compare against an observation account first.</li>
+<li>Suits traders who want a defined stop on every order and holding periods measured in hours.</li>
+</ul>
+</div></section>
+
+<section class="detail-section" id="telegram"><div class="container">
+<h2>See it live or ask a question</h2>
+<p>For strategy details, an observation account or licensing, ask us on Telegram: the channel @ezquantgold posts the daily live report, or message the AI assistant @ezquant_gold_bot.</p>
+<div class="cta"><a class="btn" href="https://t.me/ezquant_gold_bot?start=web_en_ea_wings" target="_blank" rel="noopener noreferrer">Message the AI assistant</a><a class="link-arrow" href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram channel @ezquantgold</a></div>
+<a class="back" href="../index.html#products">← Back to the four strategies</a>
+</div></section>
+
+<footer class="site"><div class="container">
+<div class="foot-row"><span>© EZQUANT</span><span>WeChat ezmoney50</span><span>Daily live report: <a href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram channel @ezquantgold</a></span><a href="../partner.html">Partnerships</a></div>
+<div class="disclaimer">Backtest and live results on this site are for reference only; past performance does not indicate future results. Gold CFDs are highly leveraged and volatile, and you can lose all of your capital. Grid and layered-entry strategies can carry large floating losses in one-way markets. We provide trading-software licences and technical documentation only. This is not investment advice; we do not trade on your behalf or hold client funds.</div>
+</div></footer>
+</body></html>

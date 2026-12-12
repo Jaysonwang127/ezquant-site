@@ -1,5 +1,6 @@
 <!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>黄金双卫｜EZQUANT 黄金 EA</title>
+<meta name="description" content="顺势加码 × 动态网格补单，多空篮子各设本金 10% 止损">
 <link rel="alternate" hreflang="zh-Hans" href="https://ezquant.com/ea/shuangwei.html">
 <link rel="alternate" hreflang="en" href="https://ezquant.com/en/ea/shuangwei.html">
 <link rel="alternate" hreflang="x-default" href="https://ezquant.com/ea/shuangwei.html">
@@ -10,185 +11,85 @@
 <meta property="og:site_name" content="EZQUANT">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="黄金双卫｜EZQUANT 黄金 EA">
+<meta property="og:description" content="顺势加码 × 动态网格补单，多空篮子各设本金 10% 止损">
 <meta property="og:image" content="https://ezquant.com/assets/og-zh.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@500&display=swap">
 <link rel="stylesheet" href="../assets/style.css"></head><body>
 <header class="site"><div class="container row">
-<div class="brand">EZQUANT<small>黄金 CFD 量化策略库</small></div>
-<nav><a href="../index.html">首页</a><a href="../index.html#products">策略库</a><a href="../index.html#pricing">授权方案</a><a href="../index.html#partner">渠道合作</a><a class="nav-cta" href="../index.html#contact">微信咨询</a><a href="../en/ea/shuangwei.html" lang="en">EN</a></nav>
+<div class="brand"><a href="../index.html">EZQUANT<small>黄金量化策略</small></a></div>
+<nav><a href="../index.html#products">策略</a><a href="../index.html#calc">试算</a><a href="../review/index.html">评测</a><a href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram 战报</a><a href="../en/ea/shuangwei.html" lang="en">EN</a></nav>
 </div></header>
 
 <section class="detail-hero"><div class="container">
-<div class="tags"><span class="tag">网格对冲</span><span class="tag">动态波动网格加仓</span><span class="tag plat">MT4 + MT5</span><span class="risk r3">进取</span></div>
+<div class="tags"><span class="risk">进取</span><span class="tag">网格对冲</span><span class="tag">MT5</span></div>
 <h1>黄金双卫</h1>
-<p class="subtitle">顺势加码 × 动态网格补单 × 多重动能共振过滤</p>
-<div class="meta-row"><div>品种：<strong>XAUUSD（黄金）</strong></div><div>周期：<strong>跟随挂图周期（建议 M5）</strong></div><div>建议最低资金：<strong>$3,000 起</strong></div><div>建议杠杆：<strong>1:100 及以上</strong></div></div>
-<div class="cta"><a class="btn" href="../index.html#contact">微信咨询 / 申请观摩</a><a class="btn ghost" href="../index.html#pricing">查看授权方案</a></div>
+<p class="subtitle">顺势加码 × 动态网格补单，多空篮子各设本金 10% 止损</p>
+<div class="meta-row"><div>本金<strong>$100,000</strong></div><div>讯号周期<strong>H1</strong></div><div>篮子止损<strong>本金 10%（$10,000）</strong></div><div>起始手数<strong>0.03 手</strong></div></div>
 </div></section>
 
-<nav class="subnav"><div class="container"><a href="#s1">绩效</a><a href="#s2">简介</a><a href="#s3">特色</a><a href="#s4">进场</a><a href="#s5">持仓</a><a href="#s6">风控</a><a href="#s7">资金</a><a href="#s8">对象</a><a href="#s9">需求</a><a href="#s10">须知</a></div></nav>
-
-<section class="detail-section" id="s1"><div class="container">
-<h2>历史绩效</h2>
-<div class="perf-cond"><span><b>品种</b> XAUUSD</span><span><b>初始资金</b> $100,000</span><span><b>起始手数</b> 0.03 手起</span></div>
-<div class="perf-kpi"><div class="k"><span class="kl">累计净利</span><span class="kv pos">+$77,949</span><span class="ks">2026 年至今</span></div><div class="k"><span class="kl">累计报酬率</span><span class="kv pos">+77.9%</span><span class="ks">净利 ÷ 初始资金</span></div><div class="k"><span class="kl">最大净值回撤</span><span class="kv">32.5%</span><span class="ks">各区间最大值</span></div><div class="k"><span class="kl">获利因子</span><span class="kv">1.56</span><span class="ks">毛利 ÷ 毛损 · 6,852 笔</span></div></div>
-<div class="perf-bars"><div class="bh"><b>各区间报酬率 vs 最大回撤</b><span><i style="background:var(--green)"></i>报酬率<i style="background:var(--red)"></i>最大净值回撤</span></div><div class="br"><span class="bl">2026 年至今</span><div class="bt"><div class="bf" style="width:92.6%"></div><div class="bd" style="width:38.6%"></div></div><span class="bv">+77.9%<small>回撤 32.5%</small></span></div></div>
-<table class="perf-table"><tr><th>期间</th><th>净利</th><th>报酬率</th><th>最大净值回撤</th><th>获利因子</th><th>交易笔数</th></tr>
-<tr><td>2026 年至今</td><td class="num pos">+$77,949</td><td class="num pos">+77.9%</td><td class="num">32.5%</td><td class="num">1.56</td><td class="num">6,852</td></tr>
-</table>
-<p class="perf-note">以上为历史绩效统计，非实盘成交纪录；过去绩效不代表未来收益。报酬率＝净利 ÷ 初始资金，未计入复利与出入金。<strong>最大净值回撤</strong>为账户权益（含未平仓浮亏）的最大跌幅，非仅已平仓部分。实盘运行情况可申请观摩账号查看。</p>
+<section class="detail-section" id="live"><div class="container">
+<h2>实盘（观摩账号）</h2>
+<table class="live"><tbody><tr><td>上线日</td><td>2026-03-06</td></tr><tr><td>起始资金</td><td>$200,000（20 万参数版；账户实际资金 $100,000）</td></tr><tr><td>自上线起累计</td><td>+53.4% · 截至 2026-12-11</td></tr><tr><td>最大回撤</td><td>42.8%</td></tr><tr><td>验证方式</td><td>账户逐分钟净值（含浮动亏损）重建，与账户余额核对一致；每日战报在 Telegram 频道公开</td></tr></tbody></table>
+<p class="note">实盘数字每日更新，与 Telegram 每日战报同一批账号，从账号上线第一天起累计。</p>
 </div></section>
 
-<section class="detail-section" id="s2"><div class="container">
-<h2>产品简介</h2>
-<p class="lead">黄金双卫是一支融合<b class="hl">「顺势加码」与「动态网格补单」双模组</b>的策略程序，底层逻辑基于市场即时的真实波动幅度：网格进场间距与结算出场门槛会<b class="hl">随市场波动自动扩张或收缩</b>，行情剧烈时防御距离与获利天花板同步放大，行情平淡时自动收窄，专为捕捉具备明确方向性的波段行情设计。</p>
-<p>系统以挂图周期上的<b class="hl">多条 EMA 均线判断趋势主方向</b>，并结合动量、力量、震荡结构等多种指标共振确认信号，避免单一指标误判；出场端由<b class="hl">统一止盈、浮盈金额触发、均价追踪与首尾对冲</b>等多层机制共同负责结算与风控。</p>
+<section class="detail-section" id="backtest"><div class="container">
+<h2>回测绩效</h2>
+<div class="perf-cond"><span><b>数据</b>回测</span><span><b>品种</b>XAUUSD.TM（ThinkMarkets 真实点差）</span><span><b>期间</b>2026-01-01 至 2026-12-05</span><span><b>模型</b>每个即时报价</span><span><b>起始资金</b>$100,000</span><span><b>起始手数</b>0.03 手</span><span><b>杠杆</b>1:500</span></div>
+<div class="perf-kpi"><div class="k"><span class="kl">净利</span><span class="kv">+$13,559</span><span class="ks">2026 年</span></div><div class="k"><span class="kl">报酬率</span><span class="kv">+13.6%</span><span class="ks">净利 ÷ 起始资金</span></div><div class="k"><span class="kl">最大净值回撤</span><span class="kv">27.8%</span><span class="ks">含浮亏，$27,847 ÷ 起始资金</span></div><div class="k"><span class="kl">盈利因子</span><span class="kv">1.06</span><span class="ks">8,894 笔</span></div></div>
+
+<p class="perf-note">以上为回测数字，不是实盘成交纪录；过去表现不代表未来结果。报酬率＝净利 ÷ 起始资金，未计入复利与资金进出。最大净值回撤为账户权益（含未平仓浮亏）的最大跌幅，以起始资金为分母。</p>
 </div></section>
 
-<section class="detail-section" id="s3"><div class="container">
-<h2>主要特色</h2>
-<div class="feature-block">
-<div class="feature"><h4>顺势加码 + 动态网格双模组</h4><p>顺势模组于趋势延伸时加码放大收益；网格模组于行情回撤时<b class="hl">依市场真实波动动态计算间距分批补单</b>，兼顾趋势与震荡两种行情。</p></div>
-<div class="feature"><h4>双重动能过滤</h4><p>顺势加码除达到设定间距外，<b class="hl">须系统确认当下推进动能依然强劲才会执行</b>，降低追高杀跌式加码。</p></div>
-<div class="feature"><h4>极端情绪过滤</h4><p>网格补单前会检测市场极端情绪指标，<b class="hl">仅在系统判定出现急跌急涨、筹码恐慌抛售时才允许挂出补单</b>。</p></div>
-<div class="feature"><h4>动态波段结算</h4><p>获利目标随市场真实波动幅度动态调整，<b class="hl">波动越剧烈，出场目标相应放大</b>，避免行情提前离场。</p></div>
-<div class="feature"><h4>逆势解套呼吸空间</h4><p>网格单总盈亏由负转正时不立即在盈亏两平点平仓，<b class="hl">须达一定比例的动态波动空间后才结算</b>，让订单在反转时有机会发酵利润。</p></div>
-<div class="feature"><h4>首尾对冲与跨战区救援</h4><p>网格单数过多时<b class="hl">自动比对获利最多与亏损最多的订单进行对冲平仓</b>；顺势获利单与网格亏损单合并净利达安全值时，亦可跨区对冲了结，加速消化持仓量。</p></div>
-</div>
-</div></section>
-
-<section class="detail-section" id="s4"><div class="container">
-<h2>进场逻辑</h2>
-<p>系统先由挂图周期上的多条 EMA 均线确立整体方向，再结合动量、力量、震荡结构等多重过滤指标同时确认，<b class="hl">多重信号共振一致才视为有效进场</b>，避免单一指标误判。逆势方向的首个网格间距会<b class="hl">参考当下市场真实波动区间动态计算</b>，而非固定点差。</p>
+<section class="detail-section" id="logic"><div class="container">
+<h2>策略逻辑</h2>
+<p>黄金双卫融合「顺势加码」与「动态网格补单」两个模组。网格进场间距与出场门槛会随市场真实波动自动扩张或收缩：行情剧烈时防御距离与获利目标同步放大，行情平淡时自动收窄。</p>
+<p>系统以 H1 上的多条 EMA 均线判断趋势主方向，再结合动量、力量、震荡结构等指标共振确认，避免单一指标误判。</p>
 <table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
-<tr><td>首单进场</td><td>透过趋势分析模组确立大方向，结合短线动能指标寻找相对高低点作为切入时机。</td></tr>
-<tr><td>点差与滑点保护</td><td>进场前检查当前点差是否超过设定上限，超出则不开新单。</td></tr>
-<tr><td>交易方向 / 时段控制</td><td>可设定仅做多、仅做空或双向；可设定时段内禁止开新首单。</td></tr>
+<tr><td>首单进场</td><td>趋势模组确立大方向后，结合短线动能指标寻找相对高低点切入。</td></tr>
+<tr><td>顺势加码</td><td>趋势延伸达设定间距、且推进动能仍强时才加码。</td></tr>
+<tr><td>网格补单</td><td>逆势方向按市场真实波动动态计算间距分批补单，只在出现急涨急跌等极端情绪时才挂出。</td></tr>
+<tr><td>手数</td><td>起始 0.03 手，每加一层手数 × 1.3；单笔手数上限 2.5 手，单边层数设硬封顶。</td></tr>
+<tr><td>点差保护</td><td>当前点差超过上限时不开新单、不加仓。</td></tr>
 </tbody></table>
 </div></section>
 
-<section class="detail-section" id="s5"><div class="container">
-<h2>加仓与持仓管理</h2>
-<p>顺势方向按「加仓间距 × 加仓手数倍率」逐层加码；逆势方向以动态计算的网格间距分批补单摊平成本，两者手数均按倍率随层数放大。系统设有<b class="hl">单边最大层数硬封顶</b>，无论加仓次数上限如何设定，单边层数达到该硬顶后即停止加仓，避免曝险无限扩张。</p>
-<table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
-<tr><td>手数倍率</td><td>每加一层，手数 = 起步手数 × 倍率的层数次方，属有限层网格加仓结构。</td></tr>
-<tr><td>单边层数硬封顶</td><td>不论加仓次数参数设多大，单边层数到达硬顶即强制停止加仓。</td></tr>
-<tr><td>最大手数限制</td><td>单笔手数设有上限，避免极端行情下单笔曝险过大。</td></tr>
+<section class="detail-section" id="risk"><div class="container">
+<h2>风控与出场</h2>
+<table><thead><tr><th>顺序</th><th>机制</th><th>触发条件</th><th>动作</th></tr></thead><tbody>
+<tr><td>1</td><td>点差过滤</td><td>点差超过设定上限</td><td>暂停新单与加仓</td></tr>
+<tr><td>2</td><td>篮子金额止损</td><td>某方向浮亏（含手续费、库存费）达本金 10%（$10,000）</td><td>平掉该方向全部持仓并删除挂单</td></tr>
+<tr><td>3</td><td>统一止盈</td><td>持仓均价达到目标点数</td><td>该方向整批平仓</td></tr>
+<tr><td>4</td><td>浮盈金额出场</td><td>多单、空单或总体浮盈达设定金额</td><td>对应方向或整批平仓</td></tr>
+<tr><td>5</td><td>均价追踪止盈</td><td>浮盈启动后价格回撤达设定点数</td><td>该方向整批平仓，锁住浮盈</td></tr>
+<tr><td>6</td><td>首尾对冲削单</td><td>层数达门槛，且首尾两笔合并为正</td><td>两笔独立对冲平仓，消化持仓量</td></tr>
 </tbody></table>
+<p class="notice">网格加仓结构在单边行情中仍会累积浮亏；篮子止损的作用是把单一方向的亏损限制在本金 10% 左右，触发时会实际认赔。</p>
 </div></section>
 
-<section class="detail-section" id="s6"><div class="container">
-<h2>平仓与风控优先级</h2>
-<p>系统内建多层出场与保护机制，每个运行周期由上而下逐层检查；本策略以浮盈触发的多层结算为主，<b class="hl">不设整体硬性止损</b>。</p>
-<table><thead><tr><th>顺序</th><th>机制名称</th><th>触发条件（白话）</th><th>触发动作</th></tr></thead><tbody>
-<tr><td>1</td><td>点差过滤</td><td>当前点差超过设定上限。</td><td>停止新单与加仓，待点差回稳。</td></tr>
-<tr><td>2</td><td>统一止盈</td><td>持仓均价达到设定点数目标。</td><td>该方向整批平仓。</td></tr>
-<tr><td>3</td><td>浮盈金额出场</td><td>多单 / 空单 / 总体浮盈达到设定美元门槛。</td><td>对应方向或整批平仓。</td></tr>
-<tr><td>4</td><td>均价追踪止盈</td><td>达启动层数与启动点数后，价格自高点回撤达回撤点数。</td><td>该方向整批平仓，锁住浮盈。</td></tr>
-<tr><td>5</td><td>首尾对冲削单</td><td>单边层数达设定门槛，且首尾两笔订单合并为正利润。</td><td>该两笔订单独立对冲平仓，消化持仓量。</td></tr>
-<tr><td>6</td><td>跨战区对冲</td><td>顺势获利单与网格亏损单合并净利达安全值。</td><td>两区块订单跨区对冲平仓。</td></tr>
-</tbody></table>
-</div></section>
-
-<section class="detail-section" id="s7"><div class="container">
-<h2>风险等级与资金建议</h2>
-<p>本策略属于<b class="hl">「有限层网格加仓」结构</b>：逆势方向以动态间距逐层补单摊平成本，单边层数设有硬性上限，但<b class="hl">不设整体硬止损与最大回撤保护</b>，出场完全依赖浮盈触发的多层结算机制。若行情单边持续运行超过网格摊平能力，可能产生较大浮动亏损，风险等级评为「进取」，建议以<b class="hl">能承受较高波动</b>的资金规模与充足保证金比例参与。</p>
-<table><thead><tr><th>风险等级</th><th>建议最低资金</th><th>建议杠杆</th><th>预期最大回撤区间</th></tr></thead><tbody>
-<tr><td>进取（r3）</td><td>$100,000 起</td><td>1:100 及以上</td><td>依参数而定</td></tr>
-</tbody></table>
-</div></section>
-
-<section class="detail-section" id="s8"><div class="container">
-<h2>适用对象</h2>
+<section class="detail-section" id="fit"><div class="container">
+<h2>资金与适用对象</h2>
 <ul class="audience">
-<li>希望同时掌握趋势波段与网格摊平机会、能承受较高波动的交易者。</li>
-<li><b class="hl">可接受网格补单带来的阶段性浮亏</b>、具备加仓资金管理观念的使用者。</li>
-<li>熟悉 MT4 / MT5 挂载环境，<b class="hl">能正确配置均线周期、指标参数与层数上限</b>的使用者。</li>
-<li>愿意<b class="hl">预留充足保证金</b>以应对单边行情下网格摊平需求的资金方。</li>
+<li>设定按 10 万美元设计；资金不足时可用 10 万美分（实际 $1,000）的美分账户运行同一套设定，盈亏按 1/100 计算。</li>
+<li>需要 MT5 对冲（Hedging）账户，建议 24 小时运行的 VPS。</li>
+<li>适合能接受网格补单带来阶段性浮亏、并理解篮子止损会实际认赔的使用者。</li>
+<li>不适合希望每月稳定获利、或无法承受约 3 成净值回撤的资金。</li>
 </ul>
 </div></section>
 
-<section class="detail-section" id="s9"><div class="container">
-<h2>系统需求</h2>
-<table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody>
-<tr><td>交易平台</td><td>MetaTrader 4 与 MetaTrader 5 均可挂载。</td></tr>
-<tr><td>可交易品种</td><td>黄金 CFD（XAUUSD）为主。</td></tr>
-<tr><td>MT5 账户类型</td><td>须为对冲（Hedging）账户。</td></tr>
-<tr><td>建议运行环境</td><td>24 小时不中断网络连接，建议使用 VPS。</td></tr>
-<tr><td>建议挂载周期</td><td>跟随挂图周期，建议 M5。</td></tr>
-<tr><td>资金规模评估</td><td>依单边最大层数与加仓手数倍率估算潜在曝险，建议保证金预留充足。</td></tr>
-</tbody></table>
-</div></section>
-
-<section class="detail-section" id="s10"><div class="container">
-<h2>使用须知</h2>
-<div class="notice">本策略属于含网格补单的加仓型策略，不设整体硬止损，<b class="hl">极端单边行情仍可能造成较大浮动回撤</b>。</div>
-<div class="notice">建议首次部署<b class="hl">以最小手数验证行为</b>，充分理解层数上限与出场机制后再考虑放大资金规模。</div>
-<div class="notice">实际参数（间距、倍率、层数、止盈门槛等）会影响风险与资金需求，<b class="hl">请依自身风险承受能力审慎配置</b>。</div>
-</div></section>
-
-<section class="detail-section"><div class="container">
-<div class="contact-cta"><div class="ctxt"><h3>想看它实盘怎么跑？</h3><p>加微信 <strong>ezmoney50</strong>，备注「黄金双卫」，即可申请观摩账号（MT4/MT5 只读登录）与授权方案。合作用户另有专属方案。</p></div><a class="btn" href="../index.html#contact">微信咨询</a></div>
-<a class="back" href="../index.html#products">← 返回策略库</a>
+<section class="detail-section" id="telegram"><div class="container">
+<h2>想看实盘或了解细节</h2>
+<p>想了解策略细节、观摩账号或授权方式，请到 Telegram 询问：频道 @ezquantgold 看每日实盘战报，或直接私信 AI 客服 @ezquant_gold_bot。</p>
+<div class="cta"><a class="btn" href="https://t.me/ezquant_gold_bot?start=web_ea_shuangwei" target="_blank" rel="noopener noreferrer">私信 AI 客服</a><a class="link-arrow" href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram 频道 @ezquantgold</a></div>
+<a class="back" href="../index.html#products">← 返回四套策略</a>
 </div></section>
 
 <footer class="site"><div class="container">
-<div>© EZQUANT · 黄金 CFD 量化策略库 · 微信 ezmoney50</div>
-<div class="disclaimer">本站展示之历史绩效仅供参考，过去绩效不代表未来收益。差价合约（CFD）具高杠杆与高波动风险，可能损失全部本金，请依自身风险承受能力审慎决策，盈亏由使用者自行承担。本站不构成任何投资建议。</div>
+<div class="foot-row"><span>© EZQUANT</span><span>微信 ezmoney50</span><span>每日实盘战报：<a href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram 频道 @ezquantgold</a></span><a href="../partner.html">渠道合作</a></div>
+<div class="disclaimer">本站展示的回测与实盘绩效仅供参考，过去表现不代表未来结果。黄金差价合约（CFD）使用高杠杆，价格波动剧烈，可能损失全部本金。网格与分层加仓类策略在单边行情中可能出现大幅浮亏。本站只提供交易软件授权与技术说明，不构成投资建议，不代客操作，不接受资金托管。</div>
 </div></footer>
-<!-- EZQuant Telegram CTA (T8) -->
-<style>
-  .ezq-tg-fab {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 9999;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: #0f2540;
-    color: #ffffff;
-    text-decoration: none;
-    padding: 12px 18px;
-    border-radius: 999px;
-    box-shadow: 0 4px 14px rgba(15, 37, 64, 0.35);
-    font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    border: 1px solid #c9a227;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .ezq-tg-fab:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(15, 37, 64, 0.45);
-  }
-  .ezq-tg-fab svg {
-    width: 22px;
-    height: 22px;
-    flex-shrink: 0;
-  }
-  @media (max-width: 480px) {
-    .ezq-tg-fab {
-      right: 14px;
-      bottom: 14px;
-      padding: 10px 14px;
-      font-size: 13px;
-    }
-  }
-</style>
-
-<a
-  class="ezq-tg-fab"
-  href="https://t.me/ezquant_gold_bot?start=web_ea_shuangwei"
-  target="_blank"
-  rel="noopener noreferrer"
-  title="Ask our AI on Telegram / 在 Telegram 咨询 AI 客服"
->
-  <svg viewBox="0 0 24 24" fill="#c9a227" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.568 8.16c-.18 1.897-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.064-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.209.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212-.07-.063-.174-.041-.249-.024-.106.024-1.793 1.14-5.062 3.345-.479.329-.913.489-1.301.481-.428-.009-1.252-.242-1.865-.442-.751-.244-1.349-.374-1.297-.789.027-.216.324-.437.892-.663 3.498-1.524 5.831-2.53 6.998-3.017 3.332-1.386 4.023-1.627 4.474-1.635.099-.002.321.023.465.14.121.098.155.23.171.323.016.093.036.305.02.47z"/>
-  </svg>
-  <span>Ask our AI / 咨询 AI 客服</span>
-</a>
 </body></html>

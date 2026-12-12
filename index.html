@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EZQUANT｜黄金 CFD 量化策略库 · 4 套黄金 EA · 资金分配试算</title>
-<meta name="description" content="EZQUANT 黄金 EA 策略库：4 套专为 XAUUSD 设计的 MT5 自动化交易策略，附真实报价回测绩效，输入投入金额即可试算资金分配与参考收益。微信 ezmoney50。">
+<title>EZQUANT｜只做黄金的量化策略，实盘每日公开</title>
+<meta name="description" content="EZQUANT 只做黄金（XAUUSD）：四套 MT5 策略都挂在真实账户上运行，实盘数字每日在 Telegram 频道 @ezquantgold 公开。附回测绩效与资金分配试算。">
 <link rel="alternate" hreflang="zh-Hans" href="https://ezquant.com/index.html">
 <link rel="alternate" hreflang="en" href="https://ezquant.com/en/index.html">
 <link rel="alternate" hreflang="x-default" href="https://ezquant.com/index.html">
@@ -10,195 +10,146 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EZQUANT">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="EZQUANT｜黄金 CFD 量化策略库 · 4 套黄金 EA · 资金分配试算">
-<meta property="og:description" content="EZQUANT 黄金 EA 策略库：4 套专为 XAUUSD 设计的 MT5 自动化交易策略，附真实报价回测绩效，输入投入金额即可试算资金分配与参考收益。微信 ezmoney50。">
+<meta property="og:title" content="EZQUANT｜只做黄金的量化策略，实盘每日公开">
+<meta property="og:description" content="EZQUANT 只做黄金（XAUUSD）：四套 MT5 策略都挂在真实账户上运行，实盘数字每日在 Telegram 频道 @ezquantgold 公开。附回测绩效与资金分配试算。">
 <meta property="og:image" content="https://ezquant.com/assets/og-zh.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@500&display=swap">
 <link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="site"><div class="container row">
-<div class="brand">EZQUANT<small>黄金 CFD 量化策略库</small></div>
-<nav><a href="#products">策略介绍</a><a href="#calc">资金试算</a><a href="review/index.html">EA 评测</a><a href="#pricing">授权方案</a><a href="#about">关于我们</a><a href="#partner">渠道合作</a><a class="nav-cta" href="#contact">微信咨询</a><a class="nav-cta tg-outline" href="https://t.me/ezquant_gold_bot?start=web_home" target="_blank" rel="noopener noreferrer">Telegram</a><a href="en/index.html" lang="en">EN</a></nav>
+<div class="brand"><a href="index.html">EZQUANT<small>黄金量化策略</small></a></div>
+<nav><a href="#products">策略</a><a href="#calc">试算</a><a href="review/index.html">评测</a><a href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram 战报</a><a href="en/index.html" lang="en">EN</a></nav>
 </div></header>
 
 <section class="hero"><div class="container">
-<span class="kicker">XAUUSD Quant Strategies</span>
-<h1>4 套黄金 EA · <span>回测绩效</span> · 按资金规模配置</h1>
-<p>EZQUANT 专注 XAUUSD 一个品种。下方 4 套策略都附真实报价回测绩效，也都挂在真实账户上运行；有兴趣的朋友可加微信索取只读观摩账号，自己登录核对每一笔持仓与成交。输入预计投入的资金，我们按风险分散的原则建议分配方式，资金不足的部分可用美分账户补齐，并用回测纪录换算参考收益与回撤。</p>
-<div class="cta"><a href="#calc" class="btn">资金分配试算</a><a href="#contact" class="btn tg-outline">微信咨询 · ezmoney50</a><a href="#products" class="btn ghost">浏览策略</a></div>
-<div class="hero-stats">
-<div class="hs"><div class="v">4</div><div class="l">在运行策略</div></div>
-<div class="hs"><div class="v">7</div><div class="l">实盘观摩账号</div></div>
-<div class="hs"><div class="v">XAUUSD</div><div class="l">专注单一品种</div></div>
-<div class="hs"><div class="v">MT5</div><div class="l">运行平台</div></div>
-</div>
+<h1>只做黄金。<br>四套策略，实盘每日公开。</h1>
+<p class="lead">下面四套 MT5 策略都挂在真实账户上运行。网站和 Telegram 每日战报用的是同一批观摩账号，实盘数字从账号上线第一天起累计，不挑起算点。</p>
+<table class="live">
+<thead><tr><th>策略</th><th class="num">自上线起累计</th><th class="num">最大回撤</th><th class="num">上线日</th></tr></thead>
+<tbody>
+<tr><td><a href="ea/combo.html">黄金组合</a></td><td class="num">+102.4%</td><td class="num loss">51.3%</td><td class="num">2026-08-14</td></tr>
+<tr><td><a href="ea/falcon.html">Golden Falcon</a></td><td class="num">+231.9%</td><td class="num loss">58.8%</td><td class="num">2026-07-09</td></tr>
+<tr><td><a href="ea/shuangwei.html">黄金双卫</a></td><td class="num">+53.4%</td><td class="num loss">42.8%</td><td class="num">2026-03-06</td></tr>
+<tr><td><a href="ea/wings.html">黄金双翼</a></td><td class="num">+16.5%</td><td class="num loss">8.6%</td><td class="num">2026-11-12</td></tr>
+</tbody></table>
+<p class="note">实盘 · 观摩账号 · 数据截至 2026-12-11。最大回撤＝期间净值最大回落金额 ÷ 本金（策略参数对应的本金，含持仓浮动亏损）。过去表现不代表未来结果。</p>
+<div class="cta"><a class="btn" href="#products">看四套策略</a><a class="link-arrow" href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram 每日战报</a></div>
 </div></section>
 
-<section style="padding-top:0;background:transparent;"><div class="container">
-<div class="steps">
-<div class="step"><span class="n">1</span><h4>输入预计投入金额</h4><p>试算器按建议比例分配到各策略，资金不够标准账户的策略改用美分账户，并换算回测参考收益与回撤。</p></div>
-<div class="step"><span class="n">2</span><h4>索取观摩账号核对</h4><p>加微信索取观摩账号，MT5 用投资者密码只读登录，看实时持仓、历史成交与回撤，不看截图。</p></div>
-<div class="step"><span class="n">3</span><h4>开户并开始运行</h4><p>加微信说明资金与风险偏好，我们协助开户、安装与参数配置，运行中一对一处理。</p></div>
+<section id="products"><div class="container">
+<span class="sec-no">一、策略</span>
+<h2>四套黄金策略</h2>
+<p class="lead">卡片上是实盘（观摩账号）数字；回测绩效、期间与报价来源放在各策略的详情页。</p>
+<div class="grid">
+
+<article class="card">
+<div class="meta"><span class="risk">进取</span><span class="tag">多策略组合</span><span class="tag">MT5</span></div>
+<h3>黄金组合</h3>
+<p class="sub">多套子策略合在一支 EA，同一账户分散在突破、回踩与反转等不同行情。</p>
+<p class="live-h">实盘 · 自上线起累计（上线日：2026-08-14（前身两仪））</p>
+<div class="figs"><div class="f"><span class="fl">累计报酬</span><span class="fv">+102.4%</span></div><div class="f"><span class="fl">最大回撤</span><span class="fv loss">51.3%</span></div></div>
+<div class="facts"><span>最低资金<b>$10,000</b></span><span>起始资金<b>$10,000</b></span></div>
+<div class="actions"><a class="btn" href="ea/combo.html">查看详情</a><a class="link-arrow" href="#calc">试算分配</a></div>
+<p class="card-foot">实盘数字每日更新，与 Telegram 每日战报同一批账号；回测仅供参考，不代表未来结果。</p>
+</article>
+
+<article class="card">
+<div class="meta"><span class="risk">进取</span><span class="tag">时段分层加仓</span><span class="tag">MT5</span></div>
+<h3>Golden Falcon</h3>
+<p class="sub">限定时段内按价格间距分层加仓，整篮获利出场；M15 均线斜率滤网与 $8,000 整篮止损。</p>
+<p class="live-h">实盘 · 自上线起累计（上线日：2026-07-09）</p>
+<div class="figs"><div class="f"><span class="fl">累计报酬</span><span class="fv">+231.9%</span></div><div class="f"><span class="fl">最大回撤</span><span class="fv loss">58.8%</span></div></div>
+<div class="facts"><span>最低资金<b>$30,000</b></span><span>起始资金<b>$10,000</b></span></div>
+<div class="actions"><a class="btn" href="ea/falcon.html">查看详情</a><a class="link-arrow" href="#calc">试算分配</a></div>
+<p class="card-foot">实盘数字每日更新，与 Telegram 每日战报同一批账号；回测仅供参考，不代表未来结果。</p>
+</article>
+
+<article class="card">
+<div class="meta"><span class="risk">进取</span><span class="tag">网格对冲</span><span class="tag">MT5</span></div>
+<h3>黄金双卫</h3>
+<p class="sub">H1 讯号的网格加仓策略，多空篮子各自管理，任一篮子亏损达本金 10% 即整篮止损。</p>
+<p class="live-h">实盘 · 自上线起累计（上线日：2026-03-06）</p>
+<div class="figs"><div class="f"><span class="fl">累计报酬</span><span class="fv">+53.4%</span></div><div class="f"><span class="fl">最大回撤</span><span class="fv loss">42.8%</span></div></div>
+<div class="facts"><span>最低资金<b>$100,000</b></span><span>起始资金<b>$200,000</b></span></div>
+<div class="actions"><a class="btn" href="ea/shuangwei.html">查看详情</a><a class="link-arrow" href="#calc">试算分配</a></div>
+<p class="card-foot">实盘数字每日更新，与 Telegram 每日战报同一批账号；回测仅供参考，不代表未来结果。</p>
+</article>
+
+<article class="card">
+<div class="meta"><span class="risk">均衡</span><span class="tag">双策略突破</span><span class="tag">MT5</span></div>
+<h3>黄金双翼</h3>
+<p class="sub">关键位整理突破 × 日线波段突破，一个账户两套策略互补，每张单下单即带停损。</p>
+<p class="live-h">实盘 · 自上线起累计（上线日：2026-11-12）</p>
+<div class="figs"><div class="f"><span class="fl">累计报酬</span><span class="fv">+16.5%</span></div><div class="f"><span class="fl">最大回撤</span><span class="fv loss">8.6%</span></div></div>
+<div class="facts"><span>最低资金<b>$10,000</b></span><span>起始资金<b>$10,000</b></span></div>
+<div class="actions"><a class="btn" href="ea/wings.html">查看详情</a><a class="link-arrow" href="#calc">试算分配</a></div>
+<p class="card-foot">实盘数字每日更新，与 Telegram 每日战报同一批账号；回测仅供参考，不代表未来结果。</p>
+</article>
+
 </div>
+<p class="note" style="margin-top:32px">本站展示的回测与实盘绩效仅供参考，过去表现不代表未来结果。黄金差价合约（CFD）使用高杠杆，价格波动剧烈，可能损失全部本金。网格与分层加仓类策略在单边行情中可能出现大幅浮亏。</p>
 </div></section>
 
 <section id="calc"><div class="container">
-<span class="kicker">Allocation Calculator</span>
-<h2>资金分配 <span class="accent">试算</span></h2>
-<p class="lead">勾选想配置的策略，再输入预计投入的总资金（美元）。分配原则：回测收益相对回撤较好的策略占比较高。某策略分到的资金不到它的标准账户最低资金时，改用<strong>美分账户</strong>运行：例如黄金双卫按 10 万美元设计，可以用 10 万美分（实际 $1,000）运行同一套设定，盈亏也按 1/100 计算。</p>
+<span class="sec-no">二、试算</span>
+<h2>资金分配试算</h2>
+<p class="lead">勾选想配置的策略，再输入预计投入的总资金（美元）。回测收益相对回撤较好的策略占比较高。某策略分到的资金不到它的标准账户最低资金时，改用美分账户运行：例如黄金双卫按 10 万美元设计，可以用 10 万美分（实际 $1,000）运行同一套设定，盈亏也按 1/100 计算。</p>
 <div class="calc">
 <div class="calc-in">
-<label for="amt">预计投入金额（USD）</label>
+<label for="amt">计划投入资金（USD）</label>
 <div class="calc-row"><span class="cur">$</span><input id="amt" type="number" inputmode="numeric" min="0" step="1000" value="50000"></div>
 <div class="calc-quick"><button data-v="5000">5 千</button><button data-v="10000">1 万</button><button data-v="30000">3 万</button><button data-v="100000">10 万</button><button data-v="300000">30 万</button></div>
-<div class="calc-pick"><div class="cw-t">选择要配置的策略</div><label><input type="checkbox" value="combo" checked><span>黄金组合</span><em>35%</em></label><label><input type="checkbox" value="wings" checked><span>黄金双翼</span><em>35%</em></label><label><input type="checkbox" value="sw" checked><span>黄金双卫</span><em>15%</em></label><label><input type="checkbox" value="falcon" checked><span>Golden Falcon</span><em>15%</em></label><div class="cw-m">至少勾选 1 套。</div></div>
-<div class="calc-w"><div class="cw-t">建议比例</div><div>黄金组合 35% ・ 黄金双翼 35% ・ 黄金双卫 15% ・ Golden Falcon 15%（只勾选部分策略时，按上述比例在已选策略间重新分配）</div><div class="cw-m">标准账户最低资金：黄金双卫 $100,000、Golden Falcon $30,000、黄金组合与黄金双翼各 $10,000。不足时改用美分账户，最低为上述金额的 1/100。</div></div>
+<div class="calc-pick"><div class="cw-t">选择要配置的策略</div><label><input type="checkbox" value="combo" checked><span>黄金组合</span><em>35%</em></label><label><input type="checkbox" value="wings" checked><span>黄金双翼</span><em>35%</em></label><label><input type="checkbox" value="sw" checked><span>黄金双卫</span><em>15%</em></label><label><input type="checkbox" value="falcon" checked><span>Golden Falcon</span><em>15%</em></label><div class="cw-m">至少勾选 1 套。只勾选部分策略时，按上述比例在已选策略间重新分配。</div></div>
+<div class="calc-w"><div class="cw-m">标准账户最低资金：黄金双卫 $100,000、Golden Falcon $30,000、黄金组合与黄金双翼各 $10,000。不足时改用美分账户，最低为上述金额的 1/100。</div></div>
 </div>
 <div class="calc-out">
 <div id="calc-msg" class="calc-msg" hidden></div>
 <div class="calc-table-wrap"><table class="calc-table" id="calc-table">
-<thead><tr><th>策略</th><th>分配金额</th><th>账户与设定</th><th>参考月收益</th><th>参考年收益</th><th>最大回撤参考</th></tr></thead>
+<thead><tr><th>策略</th><th class="num">分配金额</th><th>账户与设定</th><th class="num">参考月收益</th><th class="num">参考年收益</th><th class="num">最大回撤参考</th></tr></thead>
 <tbody></tbody>
 <tfoot></tfoot>
 </table></div>
 <div class="calc-sum" id="calc-sum"></div>
-<p class="calc-note">参考收益＝各策略回测的平均月盈亏，按分配资金等比例换算（黄金组合按版本手数换算）：黄金组合取 <strong>2024–2026 三年</strong>（每年从起始资金重新开始），其余三套取 <strong>2026 年 1 月至 11～12 月</strong>。年收益＝月收益 ×12，不计复利。「最大回撤参考」＝同期回测中含浮亏的最大净值回撤，按资金比例换算，各策略的回撤不一定同时发生。美分账户的品种规格依券商而定，开户前请先确认。以上为历史回测的换算，不是收益承诺，实际结果会因行情、券商报价、点差与入场时点而不同。</p>
+<p class="calc-note">以下全部是回测换算，不是实盘数字。参考收益＝各策略回测的平均月盈亏，按分配资金等比例换算（黄金组合按版本手数换算）：黄金组合取 2024–2026 三年（每年从起始资金重新开始），其余三套取 2026 年 1 月至 11～12 月。年收益＝月收益 ×12，不计复利。「最大回撤参考」＝同期回测中含浮亏的最大净值回撤，按资金比例换算，各策略的回撤不一定同时发生。美分账户的品种规格依券商而定，使用前请先确认。实际结果会因行情、券商报价、点差与入场时点而不同。</p>
 </div>
-</div>
-</div></section>
-
-<section id="products" class="alt"><div class="container">
-<span class="kicker">Strategy Library</span>
-<h2>策略 <span class="accent">介绍</span></h2>
-<p class="lead">绩效为真实报价逐笔回测：黄金组合为 2024–2026 三年（每年从起始资金重新开始），其余三套为 2026 年。黄金组合、Golden Falcon、黄金双卫使用 XAUUSD.TM 真实点差；黄金双翼使用 STARTRADER XAUUSD+ 真实报价。回撤为含浮亏的净值回撤。实盘观摩账号（只读）请加微信索取。</p>
-<div class="grid" id="grid">
-
-<article class="card" style="--catclr:#d64545">
-<div class="meta" style="margin-top:0"><span class="risk r3">进取</span><span class="tag">两仪优化版</span><span class="tag plat">MT5</span></div>
-<h3>黄金组合</h3>
-<p class="sub">「两仪」的优化版：多套子策略合在一支 EA，同一账户分散运行</p>
-<div class="perf"><div class="ph">回测 ・ 2024-01 至 2026-12 ・ 1万版 0.1 手 ・ 起始 $10,000</div><div class="phero"><span class="pv-big">+$93,811</span><span class="pv-sub">三年合计净利 ｜ 平均每月 +$2,671</span></div><div class="pr"><div class="p"><span class="pl">2024</span><span class="pv">+107.6%</span></div><div class="p"><span class="pl">2025</span><span class="pv">+370.0%</span></div><div class="p"><span class="pl">2026</span><span class="pv">+460.5%</span></div></div></div>
-<div class="facts"><div class="p"><span class="pl">版本</span><span class="pv">1万/3万/10万</span></div><div class="p"><span class="pl">最大净值回撤</span><span class="pv">$7,682</span></div><div class="p"><span class="pl">最低资金</span><span class="pv">$10,000</span></div></div>
-<p class="desc">黄金组合是「两仪」的优化版：保留两仪原有的子策略，再加入一套趋势子策略，并为停损加上封顶，三年回测的回撤比原版低。各子策略用自己的魔术码管理持仓、互不干扰，获利来源分散在突破、回踩与反转等不同行情。按本金提供三个版本（0.1／0.2／0.3 手），手数已内建。1万版回测期间最大净值回撤 $7,682，回撤比例最高 41.9%（2025 年初、账户获利尚少时），请按建议资金运行。</p>
-<div class="acct"><div class="acct-t">实盘观摩账号</div><div class="acct-ask">本策略有真实账户运行，观摩账号（只读）请<a href="#contact">加微信 ezmoney50 索取</a>。</div></div>
-<div class="actions"><a class="primary" href="#calc">试算分配</a><a href="#contact">微信咨询</a></div>
-</article>
-
-<article class="card" style="--catclr:#d64545">
-<div class="meta" style="margin-top:0"><span class="risk r3">进取</span><span class="tag">时段分层加仓</span><span class="tag plat">MT5</span></div>
-<h3>Golden Falcon</h3>
-<p class="sub">限定时段内按价格间距分层加仓，整篮获利出场，加趋势滤网与整篮止损</p>
-<div class="perf"><div class="ph">回测 ・ 2026-01 至 2026-11 ・ 起始 $30,000</div><div class="phero"><span class="pv-big">+$14,460</span><span class="pv-sub">2026 年净利 ｜ 平均每月 +$1,330</span></div><div class="pr"><div class="p"><span class="pl">2026 报酬</span><span class="pv">+48.2%</span></div><div class="p"><span class="pl">最大净值回撤</span><span class="pv">$8,610</span></div><div class="p"><span class="pl">回撤比例</span><span class="pv">28.7%</span></div></div></div>
-<div class="facts"><div class="p"><span class="pl">滤网</span><span class="pv">M15 均线斜率</span></div><div class="p"><span class="pl">整篮止损</span><span class="pv">$8,000</span></div><div class="p"><span class="pl">最低资金</span><span class="pv">$30,000</span></div></div>
-<div class="warn"><strong>风险提示：</strong>本策略属加仓（马丁）类，单边行情中持仓浮亏会扩大。现行版用 M15 均线斜率当滤网（顺着均线方向才开首单），并设 $8,000 整篮止损，建议资金至少 $30,000。因此在建议配置中只占 15%。</div>
-<div class="acct"><div class="acct-t">实盘观摩账号</div><div class="acct-ask">本策略有真实账户运行，观摩账号（只读）请<a href="#contact">加微信 ezmoney50 索取</a>。</div></div>
-<div class="actions"><a class="primary" href="#calc">试算分配</a><a href="#contact">微信咨询</a></div>
-</article>
-
-<article class="card" style="--catclr:#d9901a">
-<div class="meta" style="margin-top:0"><span class="risk r3">进取</span><span class="tag">网格对冲</span><span class="tag plat">MT5</span></div>
-<h3>黄金双卫</h3>
-<p class="sub">网格加仓型黄金策略，动态波动自适应，多空篮子各设金额止损</p>
-<div class="perf"><div class="ph">回测 ・ 2026-01 至 2026-12 ・ 起始 $100,000</div><div class="phero"><span class="pv-big">+$13,559</span><span class="pv-sub">2026 年净利 ｜ 平均每月 +$1,221</span></div><div class="pr"><div class="p"><span class="pl">2026 报酬</span><span class="pv">+13.6%</span></div><div class="p"><span class="pl">盈利因子</span><span class="pv">1.06</span></div><div class="p"><span class="pl">最大净值回撤</span><span class="pv">27.8%</span></div></div></div>
-<div class="facts"><div class="p"><span class="pl">讯号周期</span><span class="pv">H1</span></div><div class="p"><span class="pl">篮子止损</span><span class="pv">本金 10%</span></div><div class="p"><span class="pl">最低资金</span><span class="pv">$100,000</span></div></div>
-<p class="desc">按波动调整网格间距，多空两个篮子各自管理，任一篮子亏损达本金 10% 即整篮止损，避免单边行情无限扛单。设定按 10 万美元设计；资金不足时可用 10 万美分（实际 $1,000）的美分账户运行同一套设定。</p>
-<div class="acct"><div class="acct-t">实盘观摩账号</div><div class="acct-ask">本策略有真实账户运行，观摩账号（只读）请<a href="#contact">加微信 ezmoney50 索取</a>。</div></div>
-<div class="actions"><a class="primary" href="ea/shuangwei.html">查看详情</a><a href="#calc">试算分配</a></div>
-</article>
-
-<article class="card" style="--catclr:#d9901a">
-<div class="meta" style="margin-top:0"><span class="risk r2">均衡</span><span class="tag">双策略突破</span><span class="tag plat">MT5</span><span class="tag new">新上线</span></div>
-<h3>黄金双翼</h3>
-<p class="sub">关键位整理突破 × 日线波段突破，一个账户两套策略互补</p>
-<div class="perf"><div class="ph">回测 ・ 2026-01 至 2026-12 ・ 起始 $10,000</div><div class="phero"><span class="pv-big">+$16,898</span><span class="pv-sub">2026 年净利 ｜ 平均每月 +$1,522</span></div><div class="pr"><div class="p"><span class="pl">2026 报酬</span><span class="pv">+169.0%</span></div><div class="p"><span class="pl">盈利因子</span><span class="pv">2.05</span></div><div class="p"><span class="pl">最大净值回撤</span><span class="pv">25.8%</span></div></div></div>
-<div class="facts"><div class="p"><span class="pl">图表</span><span class="pv">M15</span></div><div class="p"><span class="pl">进场</span><span class="pv">Stop 挂单</span></div><div class="p"><span class="pl">最低资金</span><span class="pv">$10,000</span></div></div>
-<p class="desc"><strong>左翼</strong>在昨日、上周高低点附近等短线整理，整理区被突破才顺势进场，分两张单分段止盈；<strong>右翼</strong>在日线上找未被突破的波段高低点提前挂突破单，持仓较长。全部以 Stop 挂单进场不追价，每张单下单即带停损。需要 Hedging（对冲）账户。</p>
-<div class="acct"><div class="acct-t">实盘观摩账号</div><div class="acct-ask">本策略有真实账户运行，观摩账号（只读）请<a href="#contact">加微信 ezmoney50 索取</a>。</div></div>
-<div class="actions"><a class="primary" href="#calc">试算分配</a><a href="#contact">微信咨询</a></div>
-</article>
-
 </div>
 </div></section>
 
 <section id="pricing"><div class="container">
-<span class="kicker">Licensing</span>
-<h2>授权 <span class="accent">方案</span></h2>
-<p class="lead">单套 EA 授权价（绑定账号）。所有周期均含安装配置协助、参数建议与版本更新。<strong>合作用户另有专属方案，微信详询。</strong></p>
+<span class="sec-no">三、授权</span>
+<h2>授权方案</h2>
+<p class="lead">单套 EA 授权价（绑定账号）。所有周期均含安装配置协助、参数建议与版本更新。</p>
 <div class="pricing">
 <!-- 价格为暂定值，待确认 -->
 <div class="price"><div class="pt">月付</div><div class="pp">$99<small> / 月</small></div><div class="pd">先跑一个月看看，随时可停</div></div>
-<div class="price hot"><div class="pt">季付</div><div class="pp">$249<small> / 季</small></div><div class="pd">相当于 $83 / 月，兼顾灵活与成本</div></div>
+<div class="price"><div class="pt">季付</div><div class="pp">$249<small> / 季</small></div><div class="pd">相当于 $83 / 月</div></div>
 <div class="price"><div class="pt">年付</div><div class="pp">$799<small> / 年</small></div><div class="pd">相当于 $67 / 月，含优先支持</div></div>
-<div class="price free" id="open"><div class="pt">合作开户</div><div class="pp">免费</div><div class="pd">通过合作渠道开户即可免费使用本站策略，另送 <a href="review/index.html">EA 评测</a>完整版。合作条件请加微信详谈。</div>
-<div class="free-btns"><a href="#contact">微信咨询 · ezmoney50</a></div>
-<div class="pd">备注「免费开户」</div></div>
 </div>
-<p style="color:var(--muted);font-size:13px;margin-top:14px;">※ 授权与观摩账号申请均通过微信办理；本站不设线上支付。</p>
+<p class="note" style="margin-top:24px">想了解策略细节、观摩账号或授权方式，请到 Telegram 询问：频道 <a href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">@ezquantgold</a> 看每日实盘战报，或直接私信 AI 客服 <a href="https://t.me/ezquant_gold_bot?start=web_home_pricing" target="_blank" rel="noopener noreferrer">@ezquant_gold_bot</a>。本站不设线上支付。</p>
 </div></section>
 
-<section class="alt"><div class="container">
-<span class="kicker">Why Us</span>
-<h2>为什么选 <span class="accent">EZQUANT</span></h2>
-<div class="feature-block" style="margin-top:18px;">
-<div class="feature"><h4>只做黄金</h4><p>所有策略只针对 XAUUSD 的波动结构设计与验证，不做「全品种通吃」。</p></div>
-<div class="feature"><h4>先看再买</h4><p>每套 EA 都有只读观摩账号（微信索取），实时持仓、历史成交与回撤全部可查。</p></div>
-<div class="feature"><h4>风险分级</h4><p>稳健 / 均衡 / 进取三级明确标注，附建议最低资金，不让新手拿到不该拿的策略。</p></div>
-<div class="feature"><h4>逻辑透明</h4><p>每套 EA 附完整说明：进场、加仓、平仓、风控优先级逐条写清，没有黑箱。</p></div>
-<div class="feature"><h4>不合格就下架</h4><p>策略库持续复盘，表现不达标的策略直接下架，不靠数量撑门面。</p></div>
-<div class="feature"><h4>一对一配置</h4><p>按你的资金规模与风险偏好建议策略与参数，运行中问题一对一处理。</p></div>
-</div></div></section>
-
-<section id="about" class="dark about"><div class="container">
-<span class="kicker">About EZQUANT</span>
-<h2>过不了自己这一关的，<span class="accent">我们不卖</span></h2>
-<p class="lead about-lead">自 2012 年起，十四年只做一件事：黄金 CFD 的量化交易系统。只围绕 XAUUSD 这一个品种。</p>
-
-<div class="about-stats">
-<div class="as"><div class="v">2012</div><div class="l">深耕黄金量化起</div></div>
-<div class="as"><div class="v">177</div><div class="l">支 EA 源码全库验证</div></div>
-<div class="as"><div class="v">26<small>GB</small></div><div class="l">逐笔真实报价数据</div></div>
-<div class="as"><div class="v">100+<small>→</small>7</div><div class="l">筛选后在售</div></div>
-</div>
-
-<div class="about-grid">
-<div class="ab"><h4>别人给截图，我们给数据</h4><p>大部分 EA 卖家给你一张收益曲线截图。我们给你的是：这套策略在 2024、2025、2026 各年度分别跑成什么样，最大回撤多少，用多少本金、多少手数跑出来的，以及一个可以向我们索取、自己登录去看的观摩账号。</p></div>
-<div class="ab"><h4>我们查别人不查的东西</h4><p>自建的验证流程——逐笔真实报价数据库、自动化绩效验证管线、177 支 EA 源码全库扫描。我们还做同业很少做的一件事：<strong>逐行检查每支 EA 宣称的风控是不是真的会执行</strong>。市面上流通的 EA 里，我们查出过「止损参数列在参数表、代码里却从未被引用」「账户止损的触发条件恒为假」这类问题，不止一例。</p></div>
-<div class="ab"><h4>策略库越做越少</h4><p>也因为这套流程，我们的策略库不是越做越多，而是越做越少——从一百多支收敛到现在的 7 支。自己这一关过不了的，我们不上架。</p><p style="margin-top:10px"><strong>最近一次下架：</strong>2026 年 8 月，一套阶梯加仓策略因「连续绩效验证中多数起始点无法存活」未通过复核，已从策略库移除。</p></div>
-</div>
-
-<div class="about-nos"><span>不承诺收益</span><span>不代客操作</span><span>不接受资金托管</span></div>
-<p class="about-tail">我们提供的是工具与判断，风险与决策始终在你自己手上。</p>
+<section id="about"><div class="container">
+<span class="sec-no">四、关于</span>
+<h2>关于我们</h2>
+<p class="about-text">自 2012 年起只做黄金 CFD 的量化交易系统。每套策略都先用逐笔真实报价回测，再逐行检查它宣称的风控是否真的会执行，最后挂上真实账户运行；过不了这几关的，我们不上架。我们提供的是工具与判断，风险与决策始终在你自己手上。</p>
+<ul class="nos"><li>不承诺收益</li><li>不代客操作</li><li>不接受资金托管</li></ul>
 </div></section>
 
-<section id="partner" class="alt"><div class="container">
-<span class="kicker">Partnership</span>
-<h2>渠道 <span class="accent">合作</span></h2>
-<p class="lead">如果你有客户资源或团队，欢迎聊聊长期合作。</p>
-<div class="feature-block" style="margin-top:18px;">
-<div class="feature"><h4>条件透明、顶格</h4><p>合作条件一次讲清，不分层、不截留，长期稳定。</p></div>
-<div class="feature"><h4>全套支持</h4><p>全部 EA、观摩账号、说明文档与素材，协助你完成成交与售后。</p></div>
-<div class="feature"><h4>发展路径</h4><p>业绩稳定的合作伙伴，有进一步的发展路径与更多资源支持。</p></div>
-<div class="feature"><h4>已有团队优先</h4><p>已有团队或客户基础者，欢迎微信私聊细谈。</p></div>
+<section id="telegram"><div class="container">
+<span class="sec-no">五、联系</span>
+<h2>到 Telegram 问我们</h2>
+<div class="tg-box">
+<p>想了解策略细节、观摩账号或授权方式，请到 Telegram 询问：频道 @ezquantgold 看每日实盘战报，或直接私信 AI 客服 @ezquant_gold_bot。</p>
+<div class="tg-links"><a class="btn" href="https://t.me/ezquant_gold_bot?start=web_home" target="_blank" rel="noopener noreferrer">私信 AI 客服</a><a class="link-arrow" href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram 频道 @ezquantgold</a></div>
 </div>
-<div style="margin-top:18px;"><a class="btn" href="#contact">微信私聊 · 备注「渠道」</a></div>
 </div></section>
-
-<section id="contact" class="dark"><div class="container">
-<span class="kicker">Contact</span>
-<h2>微信 <span class="accent">咨询</span></h2>
-<p class="lead">申请观摩账号、了解授权与合作方案，请加微信。备注「EA」或你感兴趣的策略名称。</p>
-<div class="contact-cta" style="margin-top:20px;">
-<div class="wx">
-<div class="qr"><img src="assets/wechat_qr.jpg" alt="微信二维码" onerror="this.parentNode.textContent='微信扫码：ezmoney50'"></div>
-<div><div class="id">ezmoney50<button class="copy" onclick="navigator.clipboard&&navigator.clipboard.writeText('ezmoney50');this.textContent='已复制'">复制</button><small>微信号 · 扫码或搜索添加</small></div>
-<p style="margin:12px 0 0;font-size:14px;max-width:520px;">回复较慢时请耐心等待，一般在工作时间内回复。观摩账号为只读登录，无法交易；请勿向任何人透露你自己的交易账号密码。</p></div>
-</div>
-</div></div></section>
 
 <footer class="site"><div class="container">
-<div>© EZQUANT · 黄金 CFD 量化策略库 · 微信 ezmoney50</div>
-<div class="disclaimer">本站展示之历史绩效仅供参考，过去绩效不代表未来收益。差价合约（CFD）具高杠杆与高波动风险，可能损失全部本金，请依自身风险承受能力审慎决策，盈亏由使用者自行承担。本站仅提供交易软件授权与技术说明，不构成任何投资建议，不接受资金托管或代客操作。</div>
+<div class="foot-row"><span>© EZQUANT</span><span>微信 ezmoney50</span><span>每日实盘战报：<a href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram 频道 @ezquantgold</a></span><a href="partner.html">渠道合作</a></div>
+<div class="disclaimer">本站展示的回测与实盘绩效仅供参考，过去表现不代表未来结果。黄金差价合约（CFD）使用高杠杆，价格波动剧烈，可能损失全部本金。网格与分层加仓类策略在单边行情中可能出现大幅浮亏。本站只提供交易软件授权与技术说明，不构成投资建议，不代客操作，不接受资金托管。</div>
 </div></footer>
 <script>
 (function(){
@@ -245,9 +196,9 @@ function render(){
   if(!picked().length){msg.hidden=false;msg.textContent='请至少勾选 1 套策略。';tbl.hidden=true;return;}
   if(!rows.length){msg.hidden=false;msg.textContent='建议最低投入 $1,000（使用美分账户）。';tbl.hidden=true;return;}
   msg.hidden=true;tbl.hidden=false;
-  var tm=0,tw=0,tdd=0,cent=false;
+  var tm=0,tdd=0,cent=false;
   rows.forEach(function(r){
-    var s=r.s,std=r.a>=s.min,bal=std?r.a:r.a*100,unit=std?1:0.01,acc,set,m,w,dd;
+    var s=r.s,std=r.a>=s.min,bal=std?r.a:r.a*100,unit=std?1:0.01,acc,set,m,dd;
     if(!std)cent=true;
     acc=std?'标准账户':'美分账户 '+wan(bal)+'美分';
     if(s.combo){
@@ -261,16 +212,16 @@ function render(){
     }
     var pct=(r.a/a*100).toFixed(0)+'%';
     var tr=document.createElement('tr');
-    tr.innerHTML='<td><b>'+s.name+'</b></td><td class="num">'+f(r.a)+' <small>'+pct+'</small></td><td>'+acc+'<br><small>'+set+'</small></td>'+
+    tr.innerHTML='<td>'+s.name+'</td><td class="num">'+f(r.a)+' <small>'+pct+'</small></td><td>'+acc+'<br><small>'+set+'</small></td>'+
       '<td class="num '+(m>=0?'pos':'neg')+'">'+sg(m)+'</td><td class="num '+(m>=0?'pos':'neg')+'">'+sg(m*12)+'</td>'+
       '<td class="num neg">−'+f(dd)+'</td>';
     tb.appendChild(tr);
     tm+=m;tdd+=dd;
   });
-  tf.innerHTML='<tr><td><b>合计</b></td><td class="num"><b>'+f(a)+'</b></td><td></td><td class="num pos"><b>'+sg(tm)+'</b></td><td class="num pos"><b>'+sg(tm*12)+'</b></td><td class="num neg">−'+f(tdd)+'</td></tr>';
-  sum.innerHTML='<div class="cs"><span class="cl">参考月收益</span><span class="cv pos">'+sg(tm)+'</span><span class="cp">约 '+(tm/a*100).toFixed(1)+'% / 月</span></div>'+
-    '<div class="cs"><span class="cl">参考年收益（不计复利）</span><span class="cv pos">'+sg(tm*12)+'</span></div>'+
-    '<div class="cs"><span class="cl">最大回撤参考合计</span><span class="cv neg">−'+f(tdd)+'</span><span class="cp">约 '+(tdd/a*100).toFixed(0)+'% ・ 各策略回撤未必同时发生</span></div>'+
+  tf.innerHTML='<tr><td>合计</td><td class="num">'+f(a)+'</td><td></td><td class="num">'+sg(tm)+'</td><td class="num">'+sg(tm*12)+'</td><td class="num neg">−'+f(tdd)+'</td></tr>';
+  sum.innerHTML='<div class="cs"><span class="cl">参考月收益（回测）</span><span class="cv">'+sg(tm)+'</span><span class="cp">约 '+(tm/a*100).toFixed(1)+'% / 月</span></div>'+
+    '<div class="cs"><span class="cl">参考年收益（回测，不计复利）</span><span class="cv">'+sg(tm*12)+'</span></div>'+
+    '<div class="cs"><span class="cl">按回测最大回撤换算，最坏情况可能浮亏</span><span class="cv neg">−'+f(tdd)+'</span><span class="cp">约 '+(tdd/a*100).toFixed(0)+'% ・ 各策略回撤未必同时发生</span></div>'+
     (cent?'<div class="cs-note">美分账户：1 美元＝100 美分，盈亏同样按 1/100 换算成美元，上表金额都已换算成美元。</div>':'');
 }
 amt.addEventListener('input',render);
@@ -279,67 +230,4 @@ document.querySelectorAll('.calc-quick button').forEach(function(b){b.addEventLi
 render();
 })();
 </script>
-<!-- EZQuant Telegram CTA (T8) -->
-<style>
-  .tg-outline {
-    background: transparent !important;
-    color: #c9a227 !important;
-    border: 1px solid #c9a227 !important;
-    box-shadow: none !important;
-  }
-  .tg-outline:hover {
-    background: #c9a227 !important;
-    color: #0b1a2e !important;
-  }
-  .ezq-tg-fab {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 9999;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: #0f2540;
-    color: #ffffff;
-    text-decoration: none;
-    padding: 12px 18px;
-    border-radius: 999px;
-    box-shadow: 0 4px 14px rgba(15, 37, 64, 0.35);
-    font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    border: 1px solid #c9a227;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .ezq-tg-fab:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(15, 37, 64, 0.45);
-  }
-  .ezq-tg-fab svg {
-    width: 22px;
-    height: 22px;
-    flex-shrink: 0;
-  }
-  @media (max-width: 480px) {
-    .ezq-tg-fab {
-      right: 14px;
-      bottom: 14px;
-      padding: 10px 14px;
-      font-size: 13px;
-    }
-  }
-</style>
-
-<a
-  class="ezq-tg-fab"
-  href="https://t.me/ezquant_gold_bot?start=web_home"
-  target="_blank"
-  rel="noopener noreferrer"
-  title="Ask our AI on Telegram / 在 Telegram 咨询 AI 客服"
->
-  <svg viewBox="0 0 24 24" fill="#c9a227" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.568 8.16c-.18 1.897-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.064-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.209.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212-.07-.063-.174-.041-.249-.024-.106.024-1.793 1.14-5.062 3.345-.479.329-.913.489-1.301.481-.428-.009-1.252-.242-1.865-.442-.751-.244-1.349-.374-1.297-.789.027-.216.324-.437.892-.663 3.498-1.524 5.831-2.53 6.998-3.017 3.332-1.386 4.023-1.627 4.474-1.635.099-.002.321.023.465.14.121.098.155.23.171.323.016.093.036.305.02.47z"/>
-  </svg>
-  <span>Ask our AI / 咨询 AI 客服</span>
-</a>
 </body></html>

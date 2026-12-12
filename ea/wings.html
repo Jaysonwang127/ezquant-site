@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黄金双翼｜EZQUANT 黄金 EA</title>
+<meta name="description" content="关键位整理突破 × 日线波段突破，一个账户两套策略互补">
+<link rel="alternate" hreflang="zh-Hans" href="https://ezquant.com/ea/wings.html">
+<link rel="alternate" hreflang="en" href="https://ezquant.com/en/ea/wings.html">
+<link rel="alternate" hreflang="x-default" href="https://ezquant.com/ea/wings.html">
+<script src="../assets/analytics.js" defer></script>
+<link rel="canonical" href="https://ezquant.com/ea/wings.html">
+<meta property="og:url" content="https://ezquant.com/ea/wings.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EZQUANT">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="黄金双翼｜EZQUANT 黄金 EA">
+<meta property="og:description" content="关键位整理突破 × 日线波段突破，一个账户两套策略互补">
+<meta property="og:image" content="https://ezquant.com/assets/og-zh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="site"><div class="container row">
+<div class="brand"><a href="../index.html">EZQUANT<small>黄金量化策略</small></a></div>
+<nav><a href="../index.html#products">策略</a><a href="../index.html#calc">试算</a><a href="../review/index.html">评测</a><a href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram 战报</a><a href="../en/ea/wings.html" lang="en">EN</a></nav>
+</div></header>
+
+<section class="detail-hero"><div class="container">
+<div class="tags"><span class="risk">均衡</span><span class="tag">双策略突破</span><span class="tag">MT5</span></div>
+<h1>黄金双翼</h1>
+<p class="subtitle">关键位整理突破 × 日线波段突破，一个账户两套策略互补</p>
+<div class="meta-row"><div>最低资金<strong>$10,000</strong></div><div>图表<strong>M15</strong></div><div>进场<strong>Stop 挂单</strong></div><div>账户<strong>MT5 对冲（Hedging）</strong></div></div>
+</div></section>
+
+<section class="detail-section" id="live"><div class="container">
+<h2>实盘（观摩账号）</h2>
+<table class="live"><tbody><tr><td>上线日</td><td>2026-11-12</td></tr><tr><td>起始资金</td><td>$10,000</td></tr><tr><td>自上线起累计</td><td>+16.5% · 截至 2026-12-11</td></tr><tr><td>最大回撤</td><td>8.6%</td></tr><tr><td>验证方式</td><td>账户逐分钟净值（含浮动亏损）重建，与账户余额核对一致；每日战报在 Telegram 频道公开</td></tr></tbody></table>
+<p class="note">实盘数字每日更新，与 Telegram 每日战报同一批账号，从账号上线第一天起累计。</p>
+</div></section>
+
+<section class="detail-section" id="backtest"><div class="container">
+<h2>回测绩效</h2>
+<div class="perf-cond"><span><b>数据</b>回测</span><span><b>品种</b>STARTRADER XAUUSD+（真实报价）</span><span><b>期间</b>2026-01-01 至 2026-12-05</span><span><b>起始资金</b>$10,000</span></div>
+<div class="perf-kpi"><div class="k"><span class="kl">净利</span><span class="kv">+$16,898</span><span class="ks">2026 年，平均每月 +$1,522</span></div><div class="k"><span class="kl">报酬率</span><span class="kv">+169.0%</span><span class="ks">净利 ÷ 起始资金</span></div><div class="k"><span class="kl">最大净值回撤</span><span class="kv">25.8%</span><span class="ks">含浮亏，$2,584 ÷ 起始资金</span></div><div class="k"><span class="kl">盈利因子</span><span class="kv">2.05</span><span class="ks">毛利 ÷ 毛损</span></div></div>
+
+<p class="perf-note">以上为回测数字，不是实盘成交纪录；过去表现不代表未来结果。报酬率＝净利 ÷ 起始资金，未计入复利与资金进出。最大净值回撤含未平仓浮亏，以起始资金为分母。</p>
+</div></section>
+
+<section class="detail-section" id="logic"><div class="container">
+<h2>策略逻辑</h2>
+<p>黄金双翼由两套逻辑完全独立的策略组成，在同一个账户里各自运作、互不干扰。全部以 Stop 挂单进场，价格真的走到才成交，价格已越过就不追。</p>
+<h3>左翼：关键位整理突破</h3>
+<p>在昨日、上周高低点附近，等 M15 出现窄幅整理并碰到均线，在整理区外侧挂 Stop 单，停损放在整理区另一侧。停损太大或到下一个关键位的空间不够时不做。拆成两张单：一半先在较近目标获利了结，另一半获利后把停损移到获利区再追踪。</p>
+<h3>右翼：日线波段突破</h3>
+<p>在日线上找还没被突破的波段高低点，提前挂好突破单，持仓较长。内建 7 个子策略，各自用不同的波段定义；每个方向只保留离现价最近的一张挂单，到期自动删除。</p>
+</div></section>
+
+<section class="detail-section" id="risk"><div class="container">
+<h2>风控与出场</h2>
+<table><thead><tr><th>项目</th><th>左翼</th><th>右翼</th></tr></thead><tbody>
+<tr><td>停损</td><td>下单即带停损，放在整理区另一侧</td><td>下单即带固定停损与止盈</td></tr>
+<tr><td>手数</td><td>按风险百分比与停损距离自动换算</td><td>固定手数（预设 0.10 手）</td></tr>
+<tr><td>持仓保护</td><td>获利后停损移到获利区；超过最长持仓时间一律平仓</td><td>浮盈达门槛后停损自动上移</td></tr>
+<tr><td>过滤</td><td>交易时段、周一暂停、重要美国数据前后暂停、点差与次数上限</td><td>点差过大时暂停挂新单</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="detail-section" id="fit"><div class="container">
+<h2>资金与适用对象</h2>
+<ul class="audience">
+<li>最低资金 $10,000，需要 MT5 对冲（Hedging）账户，建议 24 小时运行的 VPS。</li>
+<li>以突破成交，滑价较大的券商会影响结果，请先用观摩账号对照。</li>
+<li>适合想要每张单都有明确停损、持仓以小时计的使用者。</li>
+</ul>
+</div></section>
+
+<section class="detail-section" id="telegram"><div class="container">
+<h2>想看实盘或了解细节</h2>
+<p>想了解策略细节、观摩账号或授权方式，请到 Telegram 询问：频道 @ezquantgold 看每日实盘战报，或直接私信 AI 客服 @ezquant_gold_bot。</p>
+<div class="cta"><a class="btn" href="https://t.me/ezquant_gold_bot?start=web_ea_wings" target="_blank" rel="noopener noreferrer">私信 AI 客服</a><a class="link-arrow" href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram 频道 @ezquantgold</a></div>
+<a class="back" href="../index.html#products">← 返回四套策略</a>
+</div></section>
+
+<footer class="site"><div class="container">
+<div class="foot-row"><span>© EZQUANT</span><span>微信 ezmoney50</span><span>每日实盘战报：<a href="https://t.me/ezquantgold" target="_blank" rel="noopener noreferrer">Telegram 频道 @ezquantgold</a></span><a href="../partner.html">渠道合作</a></div>
+<div class="disclaimer">本站展示的回测与实盘绩效仅供参考，过去表现不代表未来结果。黄金差价合约（CFD）使用高杠杆，价格波动剧烈，可能损失全部本金。网格与分层加仓类策略在单边行情中可能出现大幅浮亏。本站只提供交易软件授权与技术说明，不构成投资建议，不代客操作，不接受资金托管。</div>
+</div></footer>
+</body></html>
