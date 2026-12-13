@@ -102,7 +102,7 @@
 <div class="calc-row"><span class="cur">$</span><input id="amt" type="number" inputmode="numeric" min="0" step="1000" value="50000"></div>
 <div class="calc-quick"><button data-v="5000">5 千</button><button data-v="10000">1 万</button><button data-v="30000">3 万</button><button data-v="100000">10 万</button><button data-v="300000">30 万</button></div>
 <div class="calc-pick"><div class="cw-t">选择要配置的策略</div><label><input type="checkbox" value="combo" checked><span>黄金组合</span><em>35%</em></label><label><input type="checkbox" value="wings" checked><span>黄金双翼</span><em>35%</em></label><label><input type="checkbox" value="sw" checked><span>黄金双卫</span><em>15%</em></label><label><input type="checkbox" value="falcon" checked><span>Golden Falcon</span><em>15%</em></label><div class="cw-m">至少勾选 1 套。只勾选部分策略时，按上述比例在已选策略间重新分配。</div></div>
-<div class="calc-w"><div class="cw-m">建议资金：黄金双卫 $100,000；Golden Falcon、黄金组合与黄金双翼各 $10,000。美元账户手数按比例缩小的下限：黄金组合、黄金双翼 $9,000，黄金双卫 $30,000，Golden Falcon $900；低于下限改用美分账户。</div></div>
+<div class="calc-w"><div class="cw-m">建议资金：黄金双卫 $100,000；Golden Falcon、黄金组合与黄金双翼各 $10,000。美元账户手数按比例缩小的下限：黄金双翼 $9,000，黄金双卫 $30,000，黄金组合 $900，Golden Falcon $600；低于下限改用美分账户。</div></div>
 </div>
 <div class="calc-out">
 <div id="calc-msg" class="calc-msg" hidden></div>
@@ -150,10 +150,10 @@
 (function(){
 /*live:calc*/
 var S=[
- {k:'combo',name:'黄金组合',w:35,min:10000,lb:10000,um:9000,base:10000,m:2959.46,t:8944.50,dd:5133.92},
+ {k:'combo',name:'黄金组合',w:35,min:10000,lb:10000,um:900,base:10000,m:2959.46,t:8944.50,dd:5133.92},
  {k:'wings',name:'黄金双翼',w:35,min:10000,lb:10000,um:9000,base:10000,m:1671.69,t:1647.53,dd:862.90},
  {k:'sw',name:'黄金双卫',w:15,min:100000,lb:100000,um:30000,base:200000,m:7669.78,t:23180.69,dd:13858.55},
- {k:'falcon',name:'Golden Falcon',w:15,min:10000,lb:10000,um:900,base:10000,m:3984.78,t:12043.35,dd:4028.05}
+ {k:'falcon',name:'Golden Falcon',w:15,min:10000,lb:10000,um:600,base:10000,m:3984.78,t:12043.35,dd:4028.05}
 ];
 var COMBO={lot:0.1,m:2959.46,dd:5133.92};
 /*/live:calc*/
